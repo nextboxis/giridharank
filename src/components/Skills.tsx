@@ -14,7 +14,7 @@ import { skills, type SkillGroup } from '../data/profile'
 import { Reveal, Section } from './Section'
 import { SpotlightCard } from './SpotlightCard'
 
-const focusLabel = { offense: 'OFFENSE', defense: 'DEFENSE', build: 'BUILD // AI' } as const
+const focusLabel = { offense: 'OFFENSE', defense: 'DEFENSE', build: 'BUILD · AI' } as const
 
 function GroupIcon({ icon }: { icon: string }) {
   const cls = 'h-4 w-4 text-accent'

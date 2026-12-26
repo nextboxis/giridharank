@@ -220,7 +220,7 @@ export function CommandPalette({
                   return (
                     <div key={grp} className="mb-3 last:mb-0">
                       <p className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-                        // {grp}
+                        {grp}
                       </p>
                       <div className="space-y-0.5">
                         {groupItems.map((item) => (

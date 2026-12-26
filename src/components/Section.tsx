@@ -58,7 +58,7 @@ export function Section({
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
               <span className="text-accent">{index}</span>
-              <span className="mx-1.5 text-line-strong">//</span>
+              <span className="mx-2 text-line-strong">·</span>
               <span className="text-chrome/85">{label}</span>
             </p>
             {meta && (

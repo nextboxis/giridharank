@@ -101,7 +101,7 @@ function AsciiCoreViewport() {
         {renderAsciiOrbit(phase)}
       </pre>
       <div className="pointer-events-none absolute inset-x-4 bottom-12 flex items-center justify-between border-t border-line/70 pt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
-        <span>NODE: GK-01 // OFFENSIVE CORE</span>
+        <span>NODE: GK-01 · OFFENSIVE CORE</span>
         <span className="text-accent">SCAN: ACTIVE</span>
       </div>
     </div>
@@ -134,7 +134,7 @@ export function Hero() {
               {...fadeUp(0)}
               className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent sm:text-xs"
             >
-              // OFFENSIVE SECURITY &amp; RUST TOOLING_
+              OFFENSIVE SECURITY &amp; RUST TOOLING_
             </motion.p>
 
             <motion.h1
@@ -231,7 +231,7 @@ export function Hero() {
 
               {/* Viewport Metadata Header */}
               <div className="mb-2 flex items-center justify-between gap-2 px-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-faint sm:text-[10px] sm:tracking-[0.16em]">
-                <span className="whitespace-nowrap">[ FIG.01 // GK-01 ]</span>
+                <span className="whitespace-nowrap">[ FIG.01 · GK-01 ]</span>
                 <span className="whitespace-nowrap text-chrome/75">{activeMode.meta}</span>
               </div>
 

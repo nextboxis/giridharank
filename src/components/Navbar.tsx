@@ -152,7 +152,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
                 className="absolute right-0 mt-2 w-76 rounded-[2px] border border-line-strong bg-surface p-1.5 shadow-2xl"
               >
                 <p className="border-b border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                  // SELECT TARGET RESUME
+                  SELECT TARGET RESUME
                 </p>
                 {resumes.map((r) => (
                   <div
@@ -270,7 +270,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
       >
         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
         <span className="tabular-nums text-chrome">DEPTH {String(depth).padStart(2, '0')}%</span>
-        <span className="text-line-strong">//</span>
+        <span className="text-line-strong">·</span>
         <span className="text-accent">
           {links.find((l) => l.id === activeId)?.num ?? '00'}{' '}
           {links.find((l) => l.id === activeId)?.label ?? 'TOP'}

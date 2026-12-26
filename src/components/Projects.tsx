@@ -116,7 +116,7 @@ export function Projects() {
                     {p.name}
                   </h3>
                   <span className="truncate font-mono text-[11px] text-faint">
-                    // {p.projectType}
+                    · {p.projectType}
                   </span>
                 </div>
 
@@ -197,7 +197,7 @@ export function Projects() {
             <h3 className="mt-3 pr-10 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {active.name}
             </h3>
-            <p className="mt-1 font-mono text-xs text-accent">// {active.projectType}</p>
+            <p className="mt-1 font-mono text-xs text-accent">{active.projectType}</p>
             <p className="mt-3 text-sm leading-relaxed text-ink/90 sm:text-base">{active.description}</p>
 
             {/* Key Metrics Row */}
@@ -217,7 +217,7 @@ export function Projects() {
               <div className="border border-line bg-bg p-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                  <span>01 // The Problem</span>
+                  <span>01 · The Problem</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-chrome/90 sm:text-sm">{active.problem}</p>
               </div>
@@ -225,7 +225,7 @@ export function Projects() {
               <div className="border border-line bg-bg p-4">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
                   <Wrench className="h-3.5 w-3.5 shrink-0 text-accent" />
-                  <span>02 // The Solution</span>
+                  <span>02 · The Solution</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-chrome/90 sm:text-sm">{active.solution}</p>
               </div>
@@ -235,7 +235,7 @@ export function Projects() {
             <div className="mt-4 border border-line bg-bg p-4 sm:p-5">
               <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                 <Users className="h-3.5 w-3.5 shrink-0" />
-                <span>03 // Operators &amp; Real-World Use Cases</span>
+                <span>03 · Operators &amp; Real-World Use Cases</span>
               </div>
               <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
                 {active.useCases.map((u) => (

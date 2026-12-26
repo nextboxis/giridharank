@@ -47,7 +47,7 @@ export function Blog() {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
                     <span className="inline-flex items-center gap-1.5 text-accent">
                       <MediumIcon className="h-3 w-3" />
-                      LOG // {String(i + 1).padStart(2, '0')}
+                      LOG {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="flex items-center gap-3 text-chrome/80">
                       <span className="inline-flex items-center gap-1">

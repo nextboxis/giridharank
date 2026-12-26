@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { useScramble } from './hooks/useScramble'
-import { TelemetryBar } from './components/TelemetryBar'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { DomainTicker } from './components/DomainTicker'
@@ -38,7 +37,6 @@ export default function App() {
   return (
     <>
       <ScrollProgress />
-      <TelemetryBar onOpenCommand={() => setCmdOpen(true)} />
       <Navbar onOpenCommand={() => setCmdOpen(true)} />
       <CommandPalette
         open={cmdOpen}
@@ -66,7 +64,7 @@ export default function App() {
           <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
-                // READY FOR DEPLOYMENT
+                READY FOR DEPLOYMENT
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
                 Let&apos;s secure
@@ -157,7 +155,7 @@ export default function App() {
               <ul className="mt-3 space-y-2 text-chrome/80">
                 <li>{profile.location}</li>
                 <li>UTC+05:30 (IST)</li>
-                <li className="text-accent">NODE // GK-01</li>
+                <li className="text-accent">NODE · GK-01</li>
                 <li>
                   <button
                     type="button"
@@ -215,7 +213,7 @@ export default function App() {
 
           {/* Bottom Telemetry Bar */}
           <div className="mt-6 flex flex-col items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-faint sm:flex-row">
-            <p>© {new Date().getFullYear()} {profile.name} // RED TEAM &amp; OFFENSIVE SECURITY</p>
+            <p>© {new Date().getFullYear()} {profile.name} · RED TEAM &amp; OFFENSIVE SECURITY</p>
             <div className="flex items-center gap-5">
               <button
                 type="button"

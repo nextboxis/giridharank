@@ -249,7 +249,7 @@ export function Contact() {
                   htmlFor="contact-name"
                   className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint"
                 >
-                  01 // Your Name
+                  01 · Your Name
                 </label>
                 <input
                   id="contact-name"
@@ -267,7 +267,7 @@ export function Contact() {
                   htmlFor="contact-email"
                   className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint"
                 >
-                  02 // Your Email
+                  02 · Your Email
                 </label>
                 <input
                   id="contact-email"
@@ -286,7 +286,7 @@ export function Contact() {
                 htmlFor="contact-topic"
                 className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint"
               >
-                03 // Engagement Type
+                03 · Engagement Type
               </label>
               <select
                 id="contact-topic"
@@ -317,7 +317,7 @@ export function Contact() {
                 htmlFor="contact-msg"
                 className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint"
               >
-                04 // Message Payload
+                04 · Message Payload
               </label>
               <textarea
                 id="contact-msg"

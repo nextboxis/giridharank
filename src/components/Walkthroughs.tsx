@@ -247,7 +247,7 @@ export function Walkthroughs() {
             }`}
           >
             <Terminal className="h-3.5 w-3.5 shrink-0" />
-            <span>01 // CTF Walkthroughs [4]</span>
+            <span>01 · CTF Walkthroughs [4]</span>
           </button>
 
           <button
@@ -260,7 +260,7 @@ export function Walkthroughs() {
             }`}
           >
             <Cpu className="h-3.5 w-3.5 shrink-0" />
-            <span>02 // Live Cyber Sandbox</span>
+            <span>02 · Live Cyber Sandbox</span>
           </button>
 
           <button
@@ -273,7 +273,7 @@ export function Walkthroughs() {
             }`}
           >
             <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" />
-            <span>03 // VAPT Report [CVSS 3.1]</span>
+            <span>03 · VAPT Report [CVSS 3.1]</span>
           </button>
         </div>
 
@@ -399,7 +399,7 @@ export function Walkthroughs() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <Activity className="h-4 w-4 shrink-0" />
-                <span>DNS-Sinkhole // DGA Entropy Scanner</span>
+                <span>DNS-Sinkhole · DGA Entropy Scanner</span>
               </span>
               <span className="border border-line-strong bg-bg px-2 py-0.5 font-mono text-[10px] text-chrome">
                 Shannon H(X)
@@ -491,7 +491,7 @@ export function Walkthroughs() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <KeyRound className="h-4 w-4 shrink-0" />
-                <span>AppSec Lab // JWT Auditor</span>
+                <span>AppSec Lab · JWT Auditor</span>
               </span>
               <span className="border border-line-strong bg-bg px-2 py-0.5 font-mono text-[10px] text-chrome">
                 OWASP API2
@@ -546,7 +546,7 @@ export function Walkthroughs() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <Hash className="h-4 w-4 shrink-0" />
-                <span>Red Team Utility // Hash Classifier &amp; Encoder</span>
+                <span>Red Team Utility · Hash Classifier &amp; Encoder</span>
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -657,7 +657,7 @@ export function Walkthroughs() {
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                01 // Executive Summary
+                01 · Executive Summary
               </p>
               <p className="mt-2 text-xs leading-relaxed text-chrome/90 sm:text-sm">
                 {samplePentestReport.executiveSummary}
@@ -678,7 +678,7 @@ export function Walkthroughs() {
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
             <div className="min-w-0 space-y-2 lg:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-                02 // Technical Findings
+                02 · Technical Findings
               </p>
               {samplePentestReport.findings.map((f) => {
                 const active = selectedFinding.id === f.id

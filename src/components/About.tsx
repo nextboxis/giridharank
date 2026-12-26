@@ -130,7 +130,7 @@ export function About() {
                   />
                   <p className="font-mono text-[11px] text-faint">
                     {e.period}
-                    {e.current && <span className="ml-2 font-semibold text-accent">// ACTIVE</span>}
+                    {e.current && <span className="ml-2 font-semibold text-accent">· ACTIVE</span>}
                   </p>
                   <p className="mt-1 font-display text-sm font-semibold text-ink sm:text-base">
                     {e.degree}
@@ -277,7 +277,7 @@ export function About() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                 <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                   <GithubIcon className="h-4 w-4" />
-                  <span>GitHub Telemetry // {gh.username}</span>
+                  <span>GitHub Telemetry · {gh.username}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-chrome">

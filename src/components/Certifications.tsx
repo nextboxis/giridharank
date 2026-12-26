@@ -88,7 +88,7 @@ export function Certifications() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
                       <span className="text-accent">CERT-{String(idx + 1).padStart(2, '0')}</span>
-                      <span>//</span>
+                      <span>·</span>
                       <span className="text-chrome/80">{c.category}</span>
                     </span>
                     <div className="flex items-center gap-1">
@@ -131,7 +131,7 @@ export function Certifications() {
                 <div className="min-w-0">
                   <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
                     <Award className="h-3.5 w-3.5" />
-                    {active.category} // {active.issuer}
+                    {active.category} · {active.issuer}
                   </p>
                   <h3 className="mt-1 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                     {active.title}
@@ -189,7 +189,7 @@ export function Certifications() {
 
             {!isImage(active.file) && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-bg px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-faint sm:px-5">
-                <span>FILE // {active.file}</span>
+                <span>FILE · {active.file}</span>
                 <span>Inline PDF blank on mobile? Use Open Full Size or Download above.</span>
               </div>
             )}
