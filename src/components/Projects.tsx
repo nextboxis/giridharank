@@ -63,7 +63,7 @@ export function Projects() {
                   />
                 )}
                 <span className="relative">
-                  {t} <span className={on ? 'text-white/75' : 'text-faint'}>[{count}]</span>
+                  {t} <span className={on ? 'text-white' : 'text-faint'}>[{count}]</span>
                 </span>
               </button>
             )

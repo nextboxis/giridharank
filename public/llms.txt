@@ -1,0 +1,31 @@
+# Giridharan K — Red Team & Offensive Security Portfolio
+
+> Offensive Security Specialist, Penetration Tester, Threat Hunter, and Python/Rust/React Security Engineer based in Erode, Tamil Nadu, India.
+
+## Core Focus
+- Active Directory Exploitation (Kerberoasting, Pass-the-Hash, BloodHound, Token Impersonation)
+- Web & API Security (OWASP API Top 10, BOLA/IDOR, SSRF, SQLi, JWT Audits)
+- Defensive Security Engineering (DNS Sinkholing, Shannon Entropy DGA Detection, CIS Hardening)
+- Rust & Python Security Tooling and Model Context Protocol (MCP) Agent Systems
+
+## Selected Security Arsenal
+- [NexShield](https://github.com/nextboxis/NexShield): High-speed network security & port telemetry engine
+- [MataZero](https://github.com/nextboxis/matazero): Forensic image EXIF & metadata sanitization utility
+- [DNS-Sinkhole](https://github.com/nextboxis/DNS-Sinkhole): Real-time DGA Shannon entropy DNS defense engine
+- [Zeno MCP](https://github.com/nextboxis/zeno-mcp): Rust-powered Model Context Protocol security harness
+- [Library Skill Agents](https://github.com/nextboxis/library-skill-agents): Modular autonomous security skill orchestration suite
+- [Pishentry](https://github.com/nextboxis/Pishentry): Phishing homograph & credential interception analyzer
+- [xPing](https://github.com/nextboxis/xping): Zero-dependency Linux PrivEsc & CIS auditing utility
+- [BlackArch Provisioner](https://github.com/nextboxis/blackarch): Automated Red Team environment setup
+
+## Resumes & Verification
+- Red Team Resume: `/red_team_resume.pdf`
+- Common / SWE Resume: `/common_resume.pdf`
+- Security Policy: `/security.txt`
+- Verified Certifications: 26 credentials across Offensive Security, Red Hat, Cloud, and AI
+
+## Profiles
+- GitHub: https://github.com/nextboxis
+- LinkedIn: https://linkedin.com/in/giridharan-k1315
+- TryHackMe: https://tryhackme.com/p/giridharank790
+- Medium: https://medium.com/@giridharank790

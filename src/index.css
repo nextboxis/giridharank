@@ -16,13 +16,13 @@
   /* 2. Warm Bone & Chrome Silver Contrast */
   --color-ink: #f2f0ec;
   --color-chrome: #cdcbca;
-  --color-muted: #9e9c99;
-  --color-faint: #7e7c7a;
+  --color-muted: #a6a4a1;
+  --color-faint: #8c8a88;
   --color-chrome-surface: #141414;
 
   /* 3. Single High-Voltage Laser Crimson Accent */
   --color-accent: #d41514;
-  --color-accent-soft: #ef3b3a;
+  --color-accent-soft: #f44948;
 }
 
 html {

@@ -64,12 +64,35 @@ const FALLBACK_TELEMETRY: GithubTelemetry = {
   ],
 }
 
+const CACHE_TTL_MS = 30 * 60 * 1000
+
 export function useGithubStats(username = 'nextboxis') {
   const [stats, setStats] = useState<GithubTelemetry>(FALLBACK_TELEMETRY)
   const [isLive, setIsLive] = useState(false)
 
   useEffect(() => {
     let cancelled = false
+    const cacheKey = `gh_telemetry_v1_${username}`
+
+    try {
+      const cachedRaw = localStorage.getItem(cacheKey)
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw) as {
+          ts: number
+          rateLimited?: boolean
+          data?: GithubTelemetry
+        }
+        if (Date.now() - cached.ts < CACHE_TTL_MS) {
+          if (cached.data) {
+            setStats(cached.data)
+            setIsLive(true)
+          }
+          return
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    }
 
     async function fetchTelemetry() {
       try {
@@ -77,6 +100,15 @@ export function useGithubStats(username = 'nextboxis') {
           fetch(`https://api.github.com/users/${username}`),
           fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`),
         ])
+
+        if (userRes.status === 403 || reposRes.status === 403) {
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), rateLimited: true }))
+          } catch {
+            // Ignore storage quota errors
+          }
+          return
+        }
 
         if (!userRes.ok || !reposRes.ok) return
 
@@ -119,7 +151,7 @@ export function useGithubStats(username = 'nextboxis') {
               : 'Recent',
           }))
 
-        setStats({
+        const liveData: GithubTelemetry = {
           username,
           publicRepos:
             typeof userData.public_repos === 'number'
@@ -131,8 +163,15 @@ export function useGithubStats(username = 'nextboxis') {
               : FALLBACK_TELEMETRY.followers,
           topLanguages: topLanguages.length > 0 ? topLanguages : FALLBACK_TELEMETRY.topLanguages,
           recentRepos: recentRepos.length > 0 ? recentRepos : FALLBACK_TELEMETRY.recentRepos,
-        })
+        }
+
+        setStats(liveData)
         setIsLive(true)
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: liveData }))
+        } catch {
+          // Ignore storage quota errors
+        }
       } catch {
         // Fallback telemetry remains active if offline or rate-limited
       }

@@ -1,5 +1,5 @@
-import { motion, type HTMLMotionProps } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { motion, useInView, type HTMLMotionProps } from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
 
 /** GPU-accelerated fade + slide-up when the element scrolls into view. */
 export function Reveal({
@@ -12,8 +12,8 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05, margin: '-20px' }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.42, delay, ease: [0.16, 1, 0.3, 1] }}
       className={`min-w-0 will-change-transform ${className}`}
       {...rest}
     >
@@ -40,6 +40,9 @@ export function Section({
   surface?: 'base' | 'band'
   children: ReactNode
 }) {
+  const headerRef = useRef<HTMLDivElement>(null)
+  const headerInView = useInView(headerRef, { once: true, amount: 0.12 })
+
   return (
     <section
       id={id}
@@ -48,18 +51,17 @@ export function Section({
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div>
+        <div ref={headerRef}>
           <motion.div
             initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center justify-between gap-2 pb-3"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
-              <span className="text-accent">{index}</span>
-              <span className="mx-2 text-line-strong">·</span>
-              <span className="text-chrome/85">{label}</span>
+              <span className="text-accent-soft">{index}</span>
+              <span className="mx-2 text-faint">·</span>
+              <span className="text-chrome/90">{label}</span>
             </p>
             {meta && (
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
@@ -68,21 +70,23 @@ export function Section({
             )}
           </motion.div>
 
-          {/* Animated left-to-right telemetry hairline draw */}
+          {/* Animated left-to-right telemetry hairline draw (parent-observed so scaleX(0) never stalls) */}
           <motion.div
             initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="h-[1px] w-full origin-left bg-gradient-to-r from-accent/70 via-line-strong to-line/50"
+            animate={headerInView ? { scaleX: 1 } : { scaleX: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="h-[1px] w-full origin-left bg-gradient-to-r from-accent-soft/80 via-line-strong to-line/50"
           />
 
           {/* Crisp telemetry clip-mask title reveal */}
           <motion.h2
-            initial={{ opacity: 0, y: 12, clipPath: 'inset(0 18% 0 0)' }}
-            whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0 0% 0 0)' }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 10, clipPath: 'inset(0 16% 0 0)' }}
+            animate={
+              headerInView
+                ? { opacity: 1, y: 0, clipPath: 'inset(0 0% 0 0)' }
+                : { opacity: 0, y: 10, clipPath: 'inset(0 16% 0 0)' }
+            }
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="section-fluid-title mt-5 max-w-3xl font-semibold tracking-tight text-ink sm:mt-6"
           >
             {title}

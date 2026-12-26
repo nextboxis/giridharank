@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import {
   GraduationCap,
   MapPin,
@@ -20,11 +20,13 @@ const primaryStack = ['Python 3.12', 'Rust', 'React', 'TypeScript', 'Linux CLI',
 export function About() {
   const { stats: gh, isLive } = useGithubStats(profile.githubUsername)
   const editorialRef = useRef<HTMLDivElement>(null)
+  const killChainRef = useRef<HTMLDivElement>(null)
+  const killChainInView = useInView(killChainRef, { once: true, amount: 0.15 })
   const { scrollYProgress } = useScroll({
     target: editorialRef,
-    offset: ['start 0.85', 'center 0.5'],
+    offset: ['start 0.95', 'start 0.55'],
   })
-  const clauseOpacity = useTransform(scrollYProgress, [0, 1], [0.42, 1])
+  const clauseOpacity = useTransform(scrollYProgress, [0, 1], [0.78, 1])
 
   return (
     <Section
@@ -39,13 +41,16 @@ export function About() {
       <div ref={editorialRef} className="border border-line bg-bg p-6 sm:p-8 md:p-10">
         <p className="font-display text-lg leading-snug tracking-tight text-ink sm:text-2xl md:text-[1.7rem] md:leading-[1.35]">
           {about.paragraphs[0]}{' '}
-          <motion.span style={{ opacity: clauseOpacity }} className="text-muted">
+          <motion.span style={{ opacity: clauseOpacity }} className="text-chrome">
             {about.paragraphs[1]}
           </motion.span>
         </p>
 
-        {/* 4-Stage Offensive & Defensive Kill-Chain with Sequential Hardware Fill */}
-        <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4-Stage Offensive & Defensive Kill-Chain with Deterministic Parent-Observed Fill */}
+        <div
+          ref={killChainRef}
+          className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+        >
           {about.killChain.map((item, idx) => {
             const segmentsFilled = idx + 1
             const pct = segmentsFilled * 25
@@ -53,35 +58,42 @@ export function About() {
             return (
               <div
                 key={item.step}
-                className="flex min-w-0 flex-col justify-between bg-surface p-4 transition-colors hover:bg-elevated sm:p-5"
+                className="group/kc flex min-w-0 flex-col justify-between bg-surface p-4 transition-colors hover:bg-elevated sm:p-5"
               >
                 <div>
-                  <span className="font-mono text-2xl font-bold text-line-strong sm:text-3xl">
+                  <span
+                    className={`font-mono text-2xl font-bold transition-colors sm:text-3xl ${
+                      isFinal
+                        ? 'text-accent-soft'
+                        : 'text-muted group-hover/kc:text-ink'
+                    }`}
+                  >
                     {item.step}
                   </span>
                   <h3 className="mt-2 font-display text-sm font-semibold text-ink sm:text-base">
                     {item.phase}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-chrome/80">{item.detail}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-chrome/85">{item.detail}</p>
                 </div>
 
-                {/* Hardware Segmented Progress Bar (Sequential Scroll Fill) */}
+                {/* Hardware Segmented Progress Bar (Parent-Driven Deterministic Fill) */}
                 <div className="mt-5 flex items-center gap-2 border-t border-line/70 pt-3">
                   <div className="grid flex-1 grid-cols-4 gap-1" aria-hidden="true">
                     {[1, 2, 3, 4].map((seg) => (
-                      <div key={seg} className="h-1.5 overflow-hidden bg-line">
+                      <div key={seg} className="h-1.5 overflow-hidden bg-elevated ring-1 ring-inset ring-line">
                         {seg <= segmentsFilled && (
                           <motion.span
                             initial={{ scaleX: 0 }}
-                            whileInView={{ scaleX: 1 }}
-                            viewport={{ once: true, amount: 0.4 }}
+                            animate={killChainInView ? { scaleX: 1 } : { scaleX: 0 }}
                             transition={{
-                              duration: 0.32,
-                              delay: idx * 0.1 + seg * 0.055,
+                              duration: 0.36,
+                              delay: idx * 0.1 + (seg - 1) * 0.065,
                               ease: [0.16, 1, 0.3, 1],
                             }}
                             className={`block h-full w-full origin-left ${
-                              isFinal ? 'bg-accent' : 'bg-chrome'
+                              isFinal
+                                ? 'bg-accent-soft shadow-[0_0_8px_rgba(244,73,72,0.45)]'
+                                : 'bg-chrome'
                             }`}
                           />
                         )}
@@ -90,7 +102,7 @@ export function About() {
                   </div>
                   <span
                     className={`font-mono text-[10px] tabular-nums ${
-                      isFinal ? 'font-semibold text-accent' : 'text-faint'
+                      isFinal ? 'font-semibold text-accent-soft' : 'text-chrome'
                     }`}
                   >
                     {pct}%
@@ -241,8 +253,10 @@ export function About() {
                   <img
                     src={profile.tryHackMeBadgeUrl}
                     alt="Giridharan K TryHackMe Official Live Badge"
+                    width={329}
+                    height={88}
                     loading="lazy"
-                    className="h-auto max-w-full sm:max-h-16"
+                    className="h-auto w-auto max-w-full sm:max-h-16"
                   />
                 </a>
                 <div className="font-mono text-[11px] text-chrome/80">

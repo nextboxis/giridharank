@@ -132,7 +132,7 @@ export function Hero() {
           <div className="min-w-0 lg:col-span-7">
             <motion.p
               {...fadeUp(0)}
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent sm:text-xs"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent-soft sm:text-xs"
             >
               OFFENSIVE SECURITY &amp; RUST TOOLING_
             </motion.p>
@@ -254,6 +254,8 @@ export function Hero() {
                     key={activeMode.id}
                     src={activeMode.src}
                     alt={`${profile.name} — Red Team & Offensive Security Specialist (${activeMode.label})`}
+                    width={960}
+                    height={1170}
                     initial={{ opacity: 0.35, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -298,7 +300,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* 4-Column Open Hairline Stat Strip (Haruki-Inspired Vertical Dividers) */}
+        {/* 4-Column Open Hairline Stat Strip (Valid HTML5 <dl> with <dt> + <dd> groups) */}
         <motion.dl
           {...fadeUp(0.45)}
           className="mt-12 grid grid-cols-2 border-y border-line sm:mt-16 md:grid-cols-4"
@@ -306,17 +308,17 @@ export function Hero() {
           {stats.map((s, idx) => (
             <div
               key={s.label}
-              className={`min-w-0 px-4 py-5 transition-colors hover:bg-surface/60 sm:px-6 sm:py-6 ${
+              className={`flex min-w-0 flex-col px-4 py-5 transition-colors hover:bg-surface/60 sm:px-6 sm:py-6 ${
                 idx % 2 === 1 ? 'border-l border-line' : ''
               } ${idx >= 2 ? 'border-t border-line md:border-t-0 md:border-l' : ''}`}
             >
-              <dd className="font-mono text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                <CountUpMetric value={s.value} />
-              </dd>
-              <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/80 sm:text-[11px]">
+              <dt className="order-2 mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/85 sm:text-[11px]">
                 {s.label}
               </dt>
-              <p className="mt-1 font-mono text-[10px] text-faint">{s.sub}</p>
+              <dd className="order-1 font-mono text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                <CountUpMetric value={s.value} />
+              </dd>
+              <dd className="order-3 mt-1 font-mono text-[10px] text-faint">{s.sub}</dd>
             </div>
           ))}
         </motion.dl>

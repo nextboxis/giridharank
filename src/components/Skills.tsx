@@ -81,7 +81,7 @@ export function Skills() {
               )}
               <span className="relative">
                 {tab.label}{' '}
-                <span className={active ? 'text-white/75' : 'text-faint'}>[{tab.count}]</span>
+                <span className={active ? 'text-white' : 'text-faint'}>[{tab.count}]</span>
               </span>
             </button>
           )

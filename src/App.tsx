@@ -63,7 +63,7 @@ export default function App() {
           {/* CTA Banner Row */}
           <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-soft">
                 READY FOR DEPLOYMENT
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -155,7 +155,7 @@ export default function App() {
               <ul className="mt-3 space-y-2 text-chrome/80">
                 <li>{profile.location}</li>
                 <li>UTC+05:30 (IST)</li>
-                <li className="text-accent">NODE · GK-01</li>
+                <li className="text-accent-soft">NODE · GK-01</li>
                 <li>
                   <button
                     type="button"
@@ -175,12 +175,12 @@ export default function App() {
             className="mt-12 overflow-hidden border-y border-line py-5 select-none"
             aria-hidden="true"
           >
-            <svg viewBox="0 0 1100 132" className="h-auto w-full">
+            <svg viewBox="0 0 1100 152" className="h-auto w-full">
               {/* Scroll-linked extruded wireframe shadow layer */}
               <motion.g style={{ x: extrudeX, y: extrudeY }}>
                 <text
-                  x="550"
-                  y="108"
+                  x="540"
+                  y="124"
                   textAnchor="middle"
                   fill="none"
                   stroke="#3a3836"
@@ -195,8 +195,8 @@ export default function App() {
               </motion.g>
               {/* Crisp foreground bone display layer */}
               <text
-                x="550"
-                y="108"
+                x="540"
+                y="124"
                 textAnchor="middle"
                 fill="#f2f0ec"
                 fontFamily="JetBrains Mono, Space Grotesk, monospace"
@@ -207,7 +207,7 @@ export default function App() {
                 GIRIDHARAN
               </text>
               {/* Crimson cursor accent block */}
-              <rect x="1062" y="92" width="26" height="16" fill="#d41514" />
+              <rect x="972" y="108" width="24" height="16" fill="#d41514" />
             </svg>
           </div>
 
