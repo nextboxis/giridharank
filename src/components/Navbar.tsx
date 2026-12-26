@@ -1,7 +1,7 @@
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
-import { useEffect, useState } from 'react'
-import { FileDown, Menu, Search, X } from 'lucide-react'
-import { profile } from '../data/profile'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, Download, FileDown, Menu, Search, X } from 'lucide-react'
+import { profile, resumes } from '../data/profile'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -18,6 +18,8 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [resumeOpen, setResumeOpen] = useState(false)
+  const resumeMenuRef = useRef<HTMLDivElement>(null)
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 20))
 
   useEffect(() => {
@@ -25,10 +27,21 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         onOpenCommand()
+      } else if (e.key === 'Escape') {
+        setResumeOpen(false)
+      }
+    }
+    const onPointerDown = (e: MouseEvent) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(e.target as Node)) {
+        setResumeOpen(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('mousedown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('mousedown', onPointerDown)
+    }
   }, [onOpenCommand])
 
   return (
@@ -72,17 +85,56 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
             <Search className="h-4 w-4" />
           </button>
 
-          <motion.a
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            href={profile.resume}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium text-ink transition hover:border-accent sm:inline-flex"
-          >
-            <FileDown className="h-3.5 w-3.5 text-accent" />
-            Resume
-          </motion.a>
+          <div ref={resumeMenuRef} className="relative hidden sm:block">
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              aria-expanded={resumeOpen}
+              aria-haspopup="menu"
+              onClick={() => setResumeOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium text-ink transition hover:border-accent"
+            >
+              <FileDown className="h-3.5 w-3.5 text-accent" />
+              Resumes
+              <ChevronDown className={`h-3.5 w-3.5 text-chrome transition-transform ${resumeOpen ? 'rotate-180' : ''}`} />
+            </motion.button>
+
+            {resumeOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-2 w-72 rounded-2xl border border-line bg-surface p-2 shadow-2xl"
+              >
+                {resumes.map((r) => (
+                  <div
+                    key={r.id}
+                    className="flex items-center justify-between gap-1 rounded-xl p-1.5 transition hover:bg-elevated"
+                  >
+                    <a
+                      href={r.file}
+                      target="_blank"
+                      rel="noreferrer"
+                      role="menuitem"
+                      onClick={() => setResumeOpen(false)}
+                      className="min-w-0 flex-1 px-2 py-1"
+                    >
+                      <p className="text-xs font-semibold text-ink">{r.label}</p>
+                      <p className="truncate text-[11px] text-faint">{r.subtitle}</p>
+                    </a>
+                    <a
+                      href={r.file}
+                      download={r.downloadName}
+                      aria-label={`Download ${r.label}`}
+                      onClick={() => setResumeOpen(false)}
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-bg text-chrome transition hover:border-accent hover:text-accent"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           <button
             onClick={() => setOpen((o) => !o)}
@@ -113,15 +165,21 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
               </a>
             ))}
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
-            >
-              <FileDown className="h-4 w-4" /> Download Resume PDF
-            </a>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {resumes.map((r) => (
+                <a
+                  key={r.id}
+                  href={r.file}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
+                >
+                  <FileDown className="h-3.5 w-3.5" /> {r.label}
+                </a>
+              ))}
+            </div>
             <button
               onClick={() => {
                 setOpen(false)

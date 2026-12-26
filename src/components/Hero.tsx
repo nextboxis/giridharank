@@ -10,7 +10,7 @@ import {
   Sparkles,
   ShieldCheck,
 } from 'lucide-react'
-import { profile, stats } from '../data/profile'
+import { profile, resumes, stats } from '../data/profile'
 import { useTyping } from '../hooks/useTyping'
 import { SocialIcon } from './BrandIcons'
 
@@ -109,16 +109,20 @@ export function Hero() {
                 Explore Security Tools
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </motion.a>
-              <motion.a
-                whileHover={{ y: -2, scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                href={profile.resume}
-                download
-                className="chrome-bezel inline-flex w-full items-center justify-center gap-2 rounded-full border border-chrome/35 bg-surface px-6 py-3 text-sm font-medium text-chrome transition hover:border-chrome hover:text-ink sm:w-auto"
-              >
-                <Download className="h-4 w-4 text-accent" />
-                Download Resume
-              </motion.a>
+              {resumes.map((r) => (
+                <motion.a
+                  key={r.id}
+                  whileHover={{ y: -2, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
+                  href={r.file}
+                  download={r.downloadName}
+                  title={r.subtitle}
+                  className="chrome-bezel inline-flex w-full items-center justify-center gap-2 rounded-full border border-chrome/35 bg-surface px-5 py-3 text-sm font-medium text-chrome transition hover:border-chrome hover:text-ink sm:w-auto"
+                >
+                  <Download className="h-4 w-4 text-accent" />
+                  {r.label}
+                </motion.a>
+              ))}
             </motion.div>
 
             {/* Social Pills with Smooth Spring Hover */}

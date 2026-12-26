@@ -18,7 +18,7 @@ export const profile = {
   email: 'giridharank790@gmail.com',
   phone: '+91 790 423 9322',
   phoneHref: 'tel:+917904239322',
-  resume: '/giridharan.pdf',
+  resume: '/red_team_resume.pdf',
   githubUsername: 'nextboxis',
   tryHackMeUsername: 'giridharank790',
   tryHackMeBadgeUrl: 'https://tryhackme-badges.s3.amazonaws.com/giridharank790.png',
@@ -31,6 +31,34 @@ export const profile = {
     { label: 'Instagram', handle: 'encrypted_peace', url: 'https://www.instagram.com/encrypted_peace' },
   ],
 }
+
+export type ResumeOption = {
+  id: 'red-team' | 'common'
+  label: string
+  shortLabel: string
+  subtitle: string
+  file: string
+  downloadName: string
+}
+
+export const resumes: ResumeOption[] = [
+  {
+    id: 'red-team',
+    label: 'Red Team Resume',
+    shortLabel: 'Red Team',
+    subtitle: 'AppSec, Penetration Testing & Offensive Security',
+    file: '/red_team_resume.pdf',
+    downloadName: 'Giridharan_K_Red_Team_Resume.pdf',
+  },
+  {
+    id: 'common',
+    label: 'Common Resume',
+    shortLabel: 'Common / SWE',
+    subtitle: 'Rust Systems, Backend & AI (MCP) Engineering',
+    file: '/common_resume.pdf',
+    downloadName: 'Giridharan_K_Common_Resume.pdf',
+  },
+]
 
 export const stats = [
   { value: '40+', label: 'TryHackMe labs solved', sub: 'Top 260K+ · Bronze League' },

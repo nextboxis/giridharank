@@ -11,7 +11,7 @@ import {
   BookOpen,
   X,
 } from 'lucide-react'
-import { blogPosts, certs, ctfWalkthroughs, profile, projects } from '../data/profile'
+import { blogPosts, certs, ctfWalkthroughs, profile, projects, resumes } from '../data/profile'
 import { SocialIcon } from './BrandIcons'
 
 type CommandItem = {
@@ -63,17 +63,17 @@ export function CommandPalette({
     ]
 
     const actionItems: CommandItem[] = [
-      {
-        id: 'act-resume',
-        group: 'Quick Actions',
-        title: 'Download Resume (PDF)',
-        subtitle: 'giridharan.pdf',
-        icon: 'resume',
+      ...resumes.map((r) => ({
+        id: `act-resume-${r.id}`,
+        group: 'Quick Actions' as const,
+        title: `Open ${r.label} (PDF)`,
+        subtitle: `${r.file.slice(1)} · ${r.subtitle}`,
+        icon: 'resume' as const,
         action: () => {
-          window.open(profile.resume, '_blank')
+          window.open(r.file, '_blank')
           onClose()
         },
-      },
+      })),
       {
         id: 'act-email',
         group: 'Quick Actions',
