@@ -57,7 +57,7 @@ export function CommandPalette({
       { id: 'nav-projects', group: 'Navigation', title: 'Go to Security & AI Projects', subtitle: '03 / 7 Flagship tools & case studies', icon: 'nav', action: () => { location.hash = '#projects'; onClose() } },
       { id: 'nav-walkthroughs', group: 'Navigation', title: 'Go to CTF & Lab Walkthroughs', subtitle: '04 / Step-by-step exploit chains & fixes', icon: 'nav', action: () => { location.hash = '#walkthroughs'; onClose() } },
       { id: 'nav-exp', group: 'Navigation', title: 'Go to Experience', subtitle: '05 / Internship & 5 Simulations', icon: 'nav', action: () => { location.hash = '#experience'; onClose() } },
-      { id: 'nav-certs', group: 'Navigation', title: 'Go to Certifications Vault', subtitle: '06 / 25 Verified PDFs & Images', icon: 'nav', action: () => { location.hash = '#certifications'; onClose() } },
+      { id: 'nav-certs', group: 'Navigation', title: 'Go to Certifications Vault', subtitle: `06 / ${certs.length} Verified PDFs & Images`, icon: 'nav', action: () => { location.hash = '#certifications'; onClose() } },
       { id: 'nav-blog', group: 'Navigation', title: 'Go to Medium Security Blog', subtitle: '07 / Technical writeups & articles', icon: 'nav', action: () => { location.hash = '#blog'; onClose() } },
       { id: 'nav-contact', group: 'Navigation', title: 'Go to Contact', subtitle: '08 / Direct channels & message form', icon: 'nav', action: () => { location.hash = '#contact'; onClose() } },
     ]

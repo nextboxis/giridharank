@@ -63,7 +63,7 @@ export const resumes: ResumeOption[] = [
 export const stats = [
   { value: '40+', label: 'TryHackMe labs solved', sub: 'Top 260K+ · Bronze League' },
   { value: '32+', label: 'Public GitHub repos', sub: 'Security, Rust, Python & AI' },
-  { value: '25', label: 'Verified certifications', sub: 'Security, Cloud & AI' },
+  { value: '26', label: 'Verified certifications', sub: 'Security, Cloud & AI' },
   { value: '6', label: 'Industry simulations', sub: 'Internships & Forage' },
 ]
 
@@ -835,7 +835,7 @@ export const experience = [
 
 export type CertCategory = 'Security' | 'Cloud & Data' | 'AI' | 'Enterprise'
 
-export type Cert = { title: string; issuer: string; category: CertCategory; file: string }
+export type Cert = { title: string; issuer: string; category: CertCategory; file: string; verifyUrl?: string }
 
 export const certCategories: CertCategory[] = ['Security', 'Cloud & Data', 'AI', 'Enterprise']
 
@@ -848,6 +848,13 @@ export const certs: Cert[] = [
   { title: 'Cyber Security V — Threat Intel', issuer: 'Threat Intelligence', category: 'Security', file: 'cyber_security_5.pdf' },
   { title: 'Introduction to CIP', issuer: 'Critical Infrastructure Protection', category: 'Security', file: 'introduction_to_cip.png' },
   { title: 'Linux Administration', issuer: 'Enterprise Linux', category: 'Security', file: 'linux_administration.pdf' },
+  {
+    title: 'Red Hat System Administration I (RH124 - RHA) v9.3',
+    issuer: 'Red Hat',
+    category: 'Security',
+    file: 'redhat_rh124.pdf',
+    verifyUrl: 'https://www.credly.com/badges/39eaf1ef-5c27-461c-b573-3c7ae15b9240',
+  },
   { title: 'AWS Solutions Architecture', issuer: 'AWS', category: 'Cloud & Data', file: 'aws_certified.pdf' },
   { title: 'Azure Tools Solution', issuer: 'Microsoft Azure', category: 'Cloud & Data', file: 'azure_tools.pdf' },
   { title: 'MongoDB Developer', issuer: 'MongoDB', category: 'Cloud & Data', file: 'mongodb.pdf' },

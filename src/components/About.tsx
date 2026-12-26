@@ -9,7 +9,7 @@ import {
   GitBranch,
   Activity,
 } from 'lucide-react'
-import { about, thmBadges, profile } from '../data/profile'
+import { about, certs, thmBadges, profile } from '../data/profile'
 import { TryHackMeIcon, GithubIcon, TechBadgeIcon } from './BrandIcons'
 import { useGithubStats } from '../hooks/useGithubStats'
 import { Reveal, Section } from './Section'
@@ -143,7 +143,7 @@ export function About() {
                 href="#certifications"
                 className="shrink-0 font-mono text-xs font-semibold text-chrome hover:text-accent"
               >
-                25 Certs →
+                {certs.length} Certs →
               </a>
             </div>
           </div>

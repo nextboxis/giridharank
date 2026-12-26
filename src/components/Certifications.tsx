@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Award, FileText, Image as ImageIcon, Eye, ExternalLink, Download } from 'lucide-react'
+import { Award, FileText, Image as ImageIcon, Eye, ExternalLink, Download, ShieldCheck } from 'lucide-react'
 import { certCategories, certs, type Cert, type CertCategory } from '../data/profile'
 import { Modal } from './Modal'
 import { Section } from './Section'
@@ -119,6 +119,17 @@ export function Certifications() {
                 <Download className="h-4 w-4" />
                 Download
               </a>
+              {active.verifyUrl && (
+                <a
+                  href={active.verifyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-chrome/30 px-5 py-2.5 text-sm text-chrome transition hover:border-accent hover:text-ink"
+                >
+                  <ShieldCheck className="h-4 w-4 text-accent" />
+                  Verify Credential
+                </a>
+              )}
             </div>
           </div>
         )}
