@@ -82,10 +82,11 @@ export function Projects() {
             <motion.article
               layout
               key={p.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.32, delay: idx * 0.035, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setActive(p)}
               className="group relative flex cursor-pointer flex-col gap-4 px-3 py-5 transition-colors hover:bg-surface sm:px-5 lg:flex-row lg:items-center lg:gap-6 lg:py-5"
             >

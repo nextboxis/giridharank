@@ -12,6 +12,7 @@ import {
 import { certCategories, certs, type Cert, type CertCategory } from '../data/profile'
 import { Modal } from './Modal'
 import { Section } from './Section'
+import { SpotlightCard } from './SpotlightCard'
 
 const isImage = (f: string) => /\.(png|jpe?g|webp|svg)$/i.test(f)
 const path = (f: string) => `/certificates/${f}`
@@ -72,47 +73,50 @@ export function Certifications() {
               layout
               type="button"
               key={c.file + c.title}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.25, delay: (idx % 6) * 0.03 }}
               onClick={() => setActive(c)}
-              className="group relative flex min-w-0 flex-col justify-between bg-bg p-5 text-left transition-colors hover:bg-surface"
+              className="group relative flex min-w-0 bg-bg text-left transition-colors hover:bg-surface"
             >
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
+              <SpotlightCard radius={220} className="w-full p-5">
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
 
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-                    <span className="text-accent">CERT-{String(idx + 1).padStart(2, '0')}</span>
-                    <span>//</span>
-                    <span className="text-chrome/80">{c.category}</span>
-                  </span>
-                  <div className="flex items-center gap-1">
-                    {c.verifyUrl && (
-                      <span className="border border-accent/45 bg-accent/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-accent">
-                        CREDLY
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-[9px] uppercase text-chrome">
-                      {isImage(c.file) ? <ImageIcon className="h-2.5 w-2.5" /> : <FileText className="h-2.5 w-2.5" />}
-                      {isImage(c.file) ? 'IMG' : 'PDF'}
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                      <span className="text-accent">CERT-{String(idx + 1).padStart(2, '0')}</span>
+                      <span>//</span>
+                      <span className="text-chrome/80">{c.category}</span>
                     </span>
+                    <div className="flex items-center gap-1">
+                      {c.verifyUrl && (
+                        <span className="border border-accent/45 bg-accent/10 px-1.5 py-0.5 font-mono text-[9px] uppercase text-accent">
+                          CREDLY
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-[9px] uppercase text-chrome">
+                        {isImage(c.file) ? <ImageIcon className="h-2.5 w-2.5" /> : <FileText className="h-2.5 w-2.5" />}
+                        {isImage(c.file) ? 'IMG' : 'PDF'}
+                      </span>
+                    </div>
                   </div>
+                  <p className="mt-3.5 font-display text-sm font-semibold leading-snug text-ink group-hover:text-accent sm:text-base">
+                    {c.title}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-faint">{c.issuer}</p>
                 </div>
-                <p className="mt-3.5 font-display text-sm font-semibold leading-snug text-ink group-hover:text-accent sm:text-base">
-                  {c.title}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-faint">{c.issuer}</p>
-              </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-line/70 pt-3 font-mono text-[10px] uppercase tracking-wider text-faint transition group-hover:text-accent">
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Eye className="h-3.5 w-3.5" />
-                  Preview Certificate
-                </span>
-                <span>[→]</span>
-              </div>
+                <div className="mt-5 flex items-center justify-between border-t border-line/70 pt-3 font-mono text-[10px] uppercase tracking-wider text-faint transition group-hover:text-accent">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <Eye className="h-3.5 w-3.5" />
+                    Preview Certificate
+                  </span>
+                  <span>[→]</span>
+                </div>
+              </SpotlightCard>
             </motion.button>
           ))}
         </AnimatePresence>

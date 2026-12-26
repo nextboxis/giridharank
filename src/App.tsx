@@ -1,5 +1,7 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
+import { useScramble } from './hooks/useScramble'
 import { TelemetryBar } from './components/TelemetryBar'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
@@ -19,6 +21,14 @@ import { profile, resumes } from './data/profile'
 export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const footerWordmarkRef = useRef<HTMLDivElement>(null)
+  const contactCta = useScramble('Initiate Contact')
+  const { scrollYProgress: wordmarkScroll } = useScroll({
+    target: footerWordmarkRef,
+    offset: ['start end', 'end end'],
+  })
+  const extrudeX = useTransform(wordmarkScroll, [0, 1], [0, 8])
+  const extrudeY = useTransform(wordmarkScroll, [0, 1], [0, 7])
 
   const notify = useCallback((msg: string) => {
     setToast(msg)
@@ -78,9 +88,11 @@ export default function App() {
               </a>
               <a
                 href="#contact"
+                onMouseEnter={contactCta.trigger}
+                onFocus={contactCta.trigger}
                 className="inline-flex items-center gap-2 rounded-[2px] bg-accent px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-accent-soft"
               >
-                Initiate Contact
+                <span>{contactCta.display}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -159,24 +171,30 @@ export default function App() {
             </div>
           </div>
 
-          {/* Oversized Extruded Monochrome Wireframe Wordmark */}
-          <div className="mt-12 overflow-hidden border-y border-line py-5 select-none" aria-hidden="true">
+          {/* Oversized Extruded Monochrome Wireframe Wordmark with Scroll Scrub */}
+          <div
+            ref={footerWordmarkRef}
+            className="mt-12 overflow-hidden border-y border-line py-5 select-none"
+            aria-hidden="true"
+          >
             <svg viewBox="0 0 1100 132" className="h-auto w-full">
-              {/* Extruded wireframe shadow layer */}
-              <text
-                x="556"
-                y="114"
-                textAnchor="middle"
-                fill="none"
-                stroke="#3a3836"
-                strokeWidth="1.4"
-                fontFamily="JetBrains Mono, Space Grotesk, monospace"
-                fontWeight="700"
-                fontSize="118"
-                letterSpacing="12"
-              >
-                GIRIDHARAN
-              </text>
+              {/* Scroll-linked extruded wireframe shadow layer */}
+              <motion.g style={{ x: extrudeX, y: extrudeY }}>
+                <text
+                  x="550"
+                  y="108"
+                  textAnchor="middle"
+                  fill="none"
+                  stroke="#3a3836"
+                  strokeWidth="1.4"
+                  fontFamily="JetBrains Mono, Space Grotesk, monospace"
+                  fontWeight="700"
+                  fontSize="118"
+                  letterSpacing="12"
+                >
+                  GIRIDHARAN
+                </text>
+              </motion.g>
               {/* Crisp foreground bone display layer */}
               <text
                 x="550"

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { skills, type SkillGroup } from '../data/profile'
 import { Reveal, Section } from './Section'
+import { SpotlightCard } from './SpotlightCard'
 
 const focusLabel = { offense: 'OFFENSE', defense: 'DEFENSE', build: 'BUILD // AI' } as const
 
@@ -91,47 +92,49 @@ export function Skills() {
         {filtered.map((g, i) => (
           <Reveal
             key={g.title}
-            delay={(i % 2) * 0.05}
-            className="group relative min-w-0 bg-bg p-5 transition-colors hover:bg-surface sm:p-7"
+            delay={(i % 4) * 0.04}
+            className="group relative min-w-0 bg-bg transition-colors hover:bg-surface"
           >
-            {/* Hover top crimson edge */}
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
+            <SpotlightCard className="h-full p-5 sm:p-7">
+              {/* Hover top crimson edge */}
+              <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
 
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line/70 pb-3.5">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center border border-line-strong bg-surface">
-                  <GroupIcon icon={g.icon} />
-                </span>
-                <div className="min-w-0">
-                  <span className="block font-mono text-[10px] text-faint">
-                    MOD.{String(i + 1).padStart(2, '0')}
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line/70 pb-3.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center border border-line-strong bg-surface">
+                    <GroupIcon icon={g.icon} />
                   </span>
-                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
-                    {g.title}
-                  </h3>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[10px] text-faint">
+                      MOD.{String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                      {g.title}
+                    </h3>
+                  </div>
                 </div>
-              </div>
-              <span
-                className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${
-                  g.focus === 'offense'
-                    ? 'border-accent/45 bg-accent/10 text-accent'
-                    : 'border-line-strong bg-surface text-chrome'
-                }`}
-              >
-                {focusLabel[g.focus]}
-              </span>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {g.items.map((s) => (
                 <span
-                  key={s}
-                  className="rounded-[2px] border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-chrome transition group-hover:border-line-strong group-hover:text-ink"
+                  className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${
+                    g.focus === 'offense'
+                      ? 'border-accent/45 bg-accent/10 text-accent'
+                      : 'border-line-strong bg-surface text-chrome'
+                  }`}
                 >
-                  {s}
+                  {focusLabel[g.focus]}
                 </span>
-              ))}
-            </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {g.items.map((s) => (
+                  <span
+                    key={s}
+                    className="rounded-[2px] border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-chrome transition group-hover:border-line-strong group-hover:text-ink"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </SpotlightCard>
           </Reveal>
         ))}
       </div>

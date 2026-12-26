@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   GraduationCap,
   MapPin,
@@ -17,6 +19,12 @@ const primaryStack = ['Python 3.12', 'Rust', 'React', 'TypeScript', 'Linux CLI',
 
 export function About() {
   const { stats: gh, isLive } = useGithubStats(profile.githubUsername)
+  const editorialRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: editorialRef,
+    offset: ['start 0.85', 'center 0.5'],
+  })
+  const clauseOpacity = useTransform(scrollYProgress, [0, 1], [0.42, 1])
 
   return (
     <Section
@@ -27,14 +35,16 @@ export function About() {
       meta="OPERATOR DOSSIER"
       surface="band"
     >
-      {/* Two-Tone Editorial Statement (Haruki-Inspired Contrast) */}
-      <Reveal className="border border-line bg-bg p-6 sm:p-8 md:p-10">
+      {/* Two-Tone Editorial Statement with Scroll-Linked Illumination */}
+      <div ref={editorialRef} className="border border-line bg-bg p-6 sm:p-8 md:p-10">
         <p className="font-display text-lg leading-snug tracking-tight text-ink sm:text-2xl md:text-[1.7rem] md:leading-[1.35]">
           {about.paragraphs[0]}{' '}
-          <span className="text-muted">{about.paragraphs[1]}</span>
+          <motion.span style={{ opacity: clauseOpacity }} className="text-muted">
+            {about.paragraphs[1]}
+          </motion.span>
         </p>
 
-        {/* 4-Stage Offensive & Defensive Kill-Chain with Segmented Hardware Progress Bars */}
+        {/* 4-Stage Offensive & Defensive Kill-Chain with Sequential Hardware Fill */}
         <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {about.killChain.map((item, idx) => {
             const segmentsFilled = idx + 1
@@ -55,24 +65,33 @@ export function About() {
                   <p className="mt-1.5 text-xs leading-relaxed text-chrome/80">{item.detail}</p>
                 </div>
 
-                {/* Hardware Segmented Progress Bar */}
+                {/* Hardware Segmented Progress Bar (Sequential Scroll Fill) */}
                 <div className="mt-5 flex items-center gap-2 border-t border-line/70 pt-3">
                   <div className="grid flex-1 grid-cols-4 gap-1" aria-hidden="true">
                     {[1, 2, 3, 4].map((seg) => (
-                      <span
-                        key={seg}
-                        className={`h-1.5 ${
-                          seg <= segmentsFilled
-                            ? isFinal
-                              ? 'bg-accent'
-                              : 'bg-chrome'
-                            : 'bg-line'
-                        }`}
-                      />
+                      <div key={seg} className="h-1.5 overflow-hidden bg-line">
+                        {seg <= segmentsFilled && (
+                          <motion.span
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true, amount: 0.4 }}
+                            transition={{
+                              duration: 0.32,
+                              delay: idx * 0.1 + seg * 0.055,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className={`block h-full w-full origin-left ${
+                              isFinal ? 'bg-accent' : 'bg-chrome'
+                            }`}
+                          />
+                        )}
+                      </div>
                     ))}
                   </div>
                   <span
-                    className={`font-mono text-[10px] ${isFinal ? 'font-semibold text-accent' : 'text-faint'}`}
+                    className={`font-mono text-[10px] tabular-nums ${
+                      isFinal ? 'font-semibold text-accent' : 'text-faint'
+                    }`}
                   >
                     {pct}%
                   </span>
@@ -81,7 +100,7 @@ export function About() {
             )
           })}
         </div>
-      </Reveal>
+      </div>
 
       {/* Telemetry & Credentials Bento Grid */}
       <div className="mt-5 grid gap-5 md:grid-cols-5">

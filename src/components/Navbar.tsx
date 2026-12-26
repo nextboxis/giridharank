@@ -1,7 +1,8 @@
-import { motion } from 'framer-motion'
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronDown, Download, FileDown, Menu, Search, X } from 'lucide-react'
 import { resumes } from '../data/profile'
+import { useScramble } from '../hooks/useScramble'
 
 const links = [
   { id: 'about', num: '01', href: '#about', label: 'About' },
@@ -18,7 +19,14 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const [open, setOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('top')
+  const [depth, setDepth] = useState(0)
   const resumeMenuRef = useRef<HTMLDivElement>(null)
+  const engage = useScramble('Engage')
+  const { scrollYProgress } = useScroll()
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    setDepth(Math.round(v * 100))
+  })
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -67,6 +75,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   }, [])
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-md">
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
         <a
@@ -180,9 +189,11 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
 
           <a
             href="#contact"
+            onMouseEnter={engage.trigger}
+            onFocus={engage.trigger}
             className="hidden items-center gap-1.5 rounded-[2px] bg-accent px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-accent-soft xl:inline-flex"
           >
-            Engage
+            <span>{engage.display}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
 
@@ -248,5 +259,23 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
         </motion.div>
       )}
     </header>
+
+      {/* Subtle Floating Scroll Telemetry HUD (viewport bottom-left, outside backdrop-blur header) */}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={{ opacity: depth > 3 ? 1 : 0, y: depth > 3 ? 0 : 8 }}
+        transition={{ duration: 0.22 }}
+        className="pointer-events-none fixed bottom-4 left-4 z-30 hidden items-center gap-2 rounded-[2px] border border-line-strong bg-bg/92 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint backdrop-blur-md md:flex"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span className="tabular-nums text-chrome">DEPTH {String(depth).padStart(2, '0')}%</span>
+        <span className="text-line-strong">//</span>
+        <span className="text-accent">
+          {links.find((l) => l.id === activeId)?.num ?? '00'}{' '}
+          {links.find((l) => l.id === activeId)?.label ?? 'TOP'}
+        </span>
+      </motion.div>
+    </>
   )
 }

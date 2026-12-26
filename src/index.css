@@ -190,6 +190,61 @@ kbd,
   animation: blink 1s step-end infinite;
 }
 
+/* Periodic crimson laser scanline sweep across Hero Operator Viewport */
+@keyframes scanline-pass {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(1400%);
+    opacity: 0;
+  }
+}
+
+.scanline-sweep {
+  animation: scanline-pass 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Hover-activated ToolSchematic SVG animations (zero idle cost) */
+@keyframes radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+@keyframes node-ping {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.group:hover .schematic-radar {
+  transform-origin: 48px 28px;
+  animation: radar-spin 2.4s linear infinite;
+}
+.group:hover .schematic-wave {
+  stroke-dasharray: 12 4;
+  animation: wave-dash 1.2s linear infinite;
+}
+.group:hover .schematic-pulse {
+  animation: node-ping 0.9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -199,7 +254,11 @@ kbd,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee-track {
-    animation: none;
+  .marquee-track,
+  .scanline-sweep,
+  .schematic-radar,
+  .schematic-wave,
+  .schematic-pulse {
+    animation: none !important;
   }
 }

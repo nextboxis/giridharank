@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Download, Terminal } from 'lucide-react'
 import { profile, projects, resumes, stats } from '../data/profile'
 import { useTyping } from '../hooks/useTyping'
+import { useScramble } from '../hooks/useScramble'
+import { CountUpMetric } from './CountUpMetric'
 import { SocialIcon } from './BrandIcons'
 
 const fadeUp = (delay: number) => ({
@@ -107,12 +109,23 @@ function AsciiCoreViewport() {
 }
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null)
   const typed = useTyping(profile.roles)
   const [modeId, setModeId] = useState<(typeof viewportModes)[number]['id']>('noir')
   const activeMode = viewportModes.find((m) => m.id === modeId) ?? viewportModes[0]
+  const arsenalCta = useScramble(`Explore Arsenal [${String(projects.length).padStart(2, '0')}]`)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const viewportY = useTransform(scrollYProgress, [0, 1], [0, -28])
 
   return (
-    <section id="top" className="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
+    <section
+      ref={heroRef}
+      id="top"
+      className="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Operator Identity & Single-Row Actions */}
@@ -161,9 +174,11 @@ export function Hero() {
             >
               <a
                 href="#projects"
+                onMouseEnter={arsenalCta.trigger}
+                onFocus={arsenalCta.trigger}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-accent px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-accent-soft sm:w-auto"
               >
-                Explore Arsenal [{String(projects.length).padStart(2, '0')}]
+                <span>{arsenalCta.display}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               {resumes.map((r) => (
@@ -207,9 +222,10 @@ export function Hero() {
           {/* Right Column: Dual-Mode Operator Telemetry Viewport ([ FIG.01 — GK-01 ]) */}
           <motion.div
             {...fadeUp(0.18)}
-            className="relative mx-auto w-full max-w-sm min-w-0 lg:col-span-5 lg:max-w-none"
+            style={{ y: viewportY }}
+            className="relative mx-auto w-full max-w-sm min-w-0 will-change-transform lg:col-span-5 lg:max-w-none"
           >
-            <div className="brutal-frame chrome-bezel relative rounded-[2px] p-2.5">
+            <div className="brutal-frame chrome-bezel group/vp relative rounded-[2px] p-2.5">
               {/* Top Specular Crimson Line */}
               <div className="laser-top-line pointer-events-none absolute inset-x-0 top-0 h-[1px]" />
 
@@ -221,11 +237,17 @@ export function Hero() {
 
               {/* Viewport Stage */}
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-bg">
-                {/* Corner Reticle Ticks */}
-                <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3 w-3 border-l-2 border-t-2 border-accent" />
-                <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3 w-3 border-r-2 border-t-2 border-chrome/50" />
-                <span className="pointer-events-none absolute bottom-10 left-2.5 z-20 h-3 w-3 border-b-2 border-l-2 border-chrome/50" />
-                <span className="pointer-events-none absolute bottom-10 right-2.5 z-20 h-3 w-3 border-b-2 border-r-2 border-accent" />
+                {/* Periodic Crimson Laser Scanline Pass */}
+                <div
+                  aria-hidden="true"
+                  className="scanline-sweep pointer-events-none absolute inset-x-0 top-0 z-20 h-8 bg-gradient-to-b from-transparent via-accent/25 to-transparent"
+                />
+
+                {/* Interactive Corner Reticle Ticks (Tighten on Hover) */}
+                <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3 w-3 border-l-2 border-t-2 border-accent transition-all duration-300 group-hover/vp:left-4 group-hover/vp:top-4" />
+                <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3 w-3 border-r-2 border-t-2 border-chrome/50 transition-all duration-300 group-hover/vp:right-4 group-hover/vp:top-4 group-hover/vp:border-accent" />
+                <span className="pointer-events-none absolute bottom-10 left-2.5 z-20 h-3 w-3 border-b-2 border-l-2 border-chrome/50 transition-all duration-300 group-hover/vp:bottom-11 group-hover/vp:left-4 group-hover/vp:border-accent" />
+                <span className="pointer-events-none absolute bottom-10 right-2.5 z-20 h-3 w-3 border-b-2 border-r-2 border-accent transition-all duration-300 group-hover/vp:bottom-11 group-hover/vp:right-4" />
 
                 {activeMode.src ? (
                   <motion.img
@@ -289,7 +311,7 @@ export function Hero() {
               } ${idx >= 2 ? 'border-t border-line md:border-t-0 md:border-l' : ''}`}
             >
               <dd className="font-mono text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                {s.value}
+                <CountUpMetric value={s.value} />
               </dd>
               <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/80 sm:text-[11px]">
                 {s.label}
