@@ -231,48 +231,53 @@ export function Walkthroughs() {
       index="04"
       label="CTF Walkthroughs, Live Cyber Sandbox & VAPT Report"
       title="Step-by-step offensive chains, live browser tools & pentest deliverables."
+      meta="LIVE WORKBENCH"
+      surface="base"
     >
       {/* Top 3-Mode Interactive Workbench Switcher */}
-      <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-3 rounded-[2px] border border-line bg-surface p-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
           <button
+            type="button"
             onClick={() => setActiveTab('walkthroughs')}
-            className={`inline-flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-left text-xs font-semibold transition sm:w-auto sm:justify-center ${
+            className={`inline-flex w-full items-center gap-2 rounded-[2px] px-3.5 py-2.5 text-left font-mono text-[11px] font-semibold uppercase tracking-wider transition sm:w-auto sm:justify-center ${
               activeTab === 'walkthroughs'
-                ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                : 'text-chrome hover:bg-bg hover:text-ink'
+                ? 'bg-accent text-white'
+                : 'border border-transparent text-chrome hover:border-line hover:bg-bg hover:text-ink'
             }`}
           >
             <Terminal className="h-3.5 w-3.5 shrink-0" />
-            <span>1. CTF &amp; Lab Walkthroughs (4)</span>
+            <span>01 // CTF Walkthroughs [4]</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('sandbox')}
-            className={`inline-flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-left text-xs font-semibold transition sm:w-auto sm:justify-center ${
+            className={`inline-flex w-full items-center gap-2 rounded-[2px] px-3.5 py-2.5 text-left font-mono text-[11px] font-semibold uppercase tracking-wider transition sm:w-auto sm:justify-center ${
               activeTab === 'sandbox'
-                ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                : 'text-chrome hover:bg-bg hover:text-ink'
+                ? 'bg-accent text-white'
+                : 'border border-transparent text-chrome hover:border-line hover:bg-bg hover:text-ink'
             }`}
           >
             <Cpu className="h-3.5 w-3.5 shrink-0" />
-            <span>2. Live Cyber Sandbox (Interactive)</span>
+            <span>02 // Live Cyber Sandbox</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('vapt-report')}
-            className={`inline-flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-left text-xs font-semibold transition sm:w-auto sm:justify-center ${
+            className={`inline-flex w-full items-center gap-2 rounded-[2px] px-3.5 py-2.5 text-left font-mono text-[11px] font-semibold uppercase tracking-wider transition sm:w-auto sm:justify-center ${
               activeTab === 'vapt-report'
-                ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                : 'text-chrome hover:bg-bg hover:text-ink'
+                ? 'bg-accent text-white'
+                : 'border border-transparent text-chrome hover:border-line hover:bg-bg hover:text-ink'
             }`}
           >
             <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" />
-            <span>3. Sample VAPT Executive Report (CVSS 3.1)</span>
+            <span>03 // VAPT Report [CVSS 3.1]</span>
           </button>
         </div>
 
-        <span className="px-3 pb-1 font-mono text-[11px] text-faint sm:pb-0">
+        <span className="px-3 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint sm:pb-0">
           {activeTab === 'walkthroughs' && 'MITRE ATT&CK Mapped'}
           {activeTab === 'sandbox' && 'Client-Side Zero-Latency Engine'}
           {activeTab === 'vapt-report' && `Report ID: ${samplePentestReport.reportId}`}
@@ -283,17 +288,18 @@ export function Walkthroughs() {
       {activeTab === 'walkthroughs' && (
         <>
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {categories.map((cat) => {
                 const active = filter === cat
                 return (
                   <button
                     key={cat}
+                    type="button"
                     onClick={() => setFilter(cat)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition sm:px-4 ${
+                    className={`rounded-[2px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${
                       active
-                        ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                        : 'border border-line bg-surface text-chrome hover:border-chrome/50 hover:text-ink'
+                        ? 'bg-accent text-white'
+                        : 'border border-line bg-surface text-chrome hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     {cat}
@@ -302,30 +308,31 @@ export function Walkthroughs() {
               })}
             </div>
 
-            <span className="font-mono text-xs text-faint">
-              Showing {filtered.length} of {ctfWalkthroughs.length} lab writeups
+            <span className="font-mono text-[11px] uppercase tracking-wider text-faint">
+              Showing {filtered.length}/{ctfWalkthroughs.length} writeups
             </span>
           </div>
 
-          <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+          <div className="grid gap-px border border-line bg-line lg:grid-cols-2">
             {filtered.map((item, i) => (
               <Reveal
                 key={item.id}
-                delay={i * 0.06}
-                className="group flex min-w-0 flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/60 sm:p-7"
+                delay={i * 0.05}
+                className="group relative flex min-w-0 flex-col justify-between bg-bg p-5 transition-colors hover:bg-surface sm:p-7"
               >
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-accent sm:px-3 sm:text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 border border-accent/45 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
                         <Crosshair className="h-3 w-3 shrink-0" />
                         <span>{item.category}</span>
                       </span>
-                      <span className="rounded-full border border-chrome/25 bg-bg px-2.5 py-0.5 font-mono text-[10px] text-chrome sm:text-[11px]">
+                      <span className="border border-line-strong bg-surface px-2 py-0.5 font-mono text-[10px] uppercase text-chrome">
                         {item.platform}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-faint sm:text-xs">
+                    <span className="font-mono text-[10px] uppercase text-faint">
                       {item.difficulty} · {item.mitre}
                     </span>
                   </div>
@@ -335,14 +342,14 @@ export function Walkthroughs() {
                   </h3>
                   <p className="mt-2.5 text-xs leading-relaxed text-chrome/90 sm:text-sm">{item.summary}</p>
 
-                  <div className="mt-5 rounded-xl border border-line bg-bg p-3.5 sm:p-4">
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-faint">
+                  <div className="mt-5 border border-line bg-surface p-3.5 sm:p-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                       Attack &amp; Analysis Chain ({item.steps.length} Stages)
                     </p>
                     <div className="mt-3 space-y-2.5">
                       {item.steps.slice(0, 2).map((s) => (
                         <div key={s.stage} className="min-w-0 text-xs">
-                          <p className="font-mono font-semibold text-accent">{s.stage}</p>
+                          <p className="font-mono text-[11px] font-semibold text-accent">{s.stage}</p>
                           <code className="mt-1 block truncate font-mono text-[11px] text-chrome/80">
                             {s.cmd.split('\n')[0]}
                           </code>
@@ -357,7 +364,7 @@ export function Walkthroughs() {
                     {item.tags.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center gap-1 rounded-md border border-chrome/20 bg-bg px-2.5 py-1 font-mono text-[11px] text-chrome"
+                        className="inline-flex items-center gap-1 border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-chrome"
                       >
                         <TechBadgeIcon name={t} className="h-3 w-3 text-accent" />
                         {t}
@@ -367,14 +374,15 @@ export function Walkthroughs() {
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={() => setSelected(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition hover:text-accent-soft"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent transition hover:text-accent-soft"
                     >
                       <Terminal className="h-3.5 w-3.5 shrink-0" />
-                      <span>Inspect Full Attack Chain &amp; Fix</span>
+                      <span>Inspect Full Chain &amp; Fix</span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0" />
                     </button>
-                    <span className="font-mono text-[11px] text-faint">MITRE {item.mitre}</span>
+                    <span className="font-mono text-[10px] uppercase text-faint">MITRE {item.mitre}</span>
                   </div>
                 </div>
               </Reveal>
@@ -387,23 +395,23 @@ export function Walkthroughs() {
       {activeTab === 'sandbox' && (
         <div className="grid gap-5 sm:gap-6 lg:grid-cols-12">
           {/* Sandbox Tool 1: Live DGA Shannon Entropy Scanner */}
-          <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-7 lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+          <div className="brutal-frame min-w-0 rounded-[2px] p-5 sm:p-7 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <Activity className="h-4 w-4 shrink-0" />
-                <span>DNS-Sinkhole Engine · Live DGA Entropy Scanner</span>
+                <span>DNS-Sinkhole // DGA Entropy Scanner</span>
               </span>
-              <span className="rounded-full border border-chrome/25 bg-bg px-2.5 py-0.5 font-mono text-[10px] text-chrome">
+              <span className="border border-line-strong bg-bg px-2 py-0.5 font-mono text-[10px] text-chrome">
                 Shannon H(X)
               </span>
             </div>
 
-            <p className="mt-2 text-xs leading-relaxed text-chrome/85">
+            <p className="mt-3 text-xs leading-relaxed text-chrome/85">
               Test the exact mathematical heuristic from my <strong>DNS-Sinkhole</strong> project. Type any domain or click a preset below to score its Shannon entropy in real time.
             </p>
 
             <div className="mt-4">
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-faint">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                 Target Domain / Query
               </label>
               <input
@@ -411,7 +419,7 @@ export function Walkthroughs() {
                 value={domainInput}
                 onChange={(e) => setDomainInput(e.target.value)}
                 placeholder="e.g. x9k2m8a1p0z9q4v.ru"
-                className="mt-1.5 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none sm:px-4 sm:text-sm"
+                className="mt-1.5 w-full rounded-[2px] border border-line bg-bg px-3.5 py-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none sm:text-sm"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {[
@@ -421,8 +429,9 @@ export function Walkthroughs() {
                 ].map((preset) => (
                   <button
                     key={preset.label}
+                    type="button"
                     onClick={() => setDomainInput(preset.val)}
-                    className="rounded-lg border border-line bg-bg px-2.5 py-1 text-left font-mono text-[10px] text-chrome transition hover:border-accent hover:text-ink sm:text-[11px]"
+                    className="rounded-[2px] border border-line bg-bg px-2.5 py-1 text-left font-mono text-[10px] text-chrome transition hover:border-accent hover:text-ink"
                   >
                     {preset.label}: {preset.val}
                   </button>
@@ -430,22 +439,24 @@ export function Walkthroughs() {
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl border border-line bg-bg p-3.5 sm:p-4">
+            <div className="mt-5 border border-line bg-bg p-3.5 sm:p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="font-mono text-[10px] text-faint sm:text-[11px]">SHANNON ENTROPY SCORE</p>
-                  <p className="mt-0.5 font-display text-2xl font-bold text-ink sm:text-3xl">
-                    {domainStats.entropy} <span className="font-mono text-xs text-faint">bits/char</span>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-faint">
+                    SHANNON ENTROPY SCORE
+                  </p>
+                  <p className="mt-0.5 font-mono text-2xl font-bold text-ink sm:text-3xl">
+                    {domainStats.entropy} <span className="text-xs font-normal text-faint">bits/char</span>
                   </p>
                 </div>
 
                 <span
-                  className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold sm:text-xs ${
+                  className={`border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                     domainStats.verdict === 'SINKHOLE_BLOCK'
-                      ? 'border border-accent bg-accent/15 text-accent'
+                      ? 'border-accent bg-accent/15 text-accent'
                       : domainStats.verdict === 'SUSPICIOUS'
-                        ? 'border border-chrome bg-chrome/10 text-ink'
-                        : 'border border-chrome/30 bg-surface text-chrome'
+                        ? 'border-chrome bg-chrome/10 text-ink'
+                        : 'border-line-strong bg-surface text-chrome'
                   }`}
                 >
                   {domainStats.verdict === 'SINKHOLE_BLOCK'
@@ -476,18 +487,18 @@ export function Walkthroughs() {
           </div>
 
           {/* Sandbox Tool 2: JWT Token Security Auditor */}
-          <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-7 lg:col-span-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+          <div className="brutal-frame min-w-0 rounded-[2px] p-5 sm:p-7 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <KeyRound className="h-4 w-4 shrink-0" />
-                <span>AppSec Lab · JWT Token Decoder &amp; Auditor</span>
+                <span>AppSec Lab // JWT Auditor</span>
               </span>
-              <span className="rounded-full border border-chrome/25 bg-bg px-2.5 py-0.5 font-mono text-[10px] text-chrome">
+              <span className="border border-line-strong bg-bg px-2 py-0.5 font-mono text-[10px] text-chrome">
                 OWASP API2
               </span>
             </div>
 
-            <p className="mt-2 text-xs leading-relaxed text-chrome/85">
+            <p className="mt-3 text-xs leading-relaxed text-chrome/85">
               Paste any JWT to decode its Base64URL header &amp; claims in your browser and inspect for algorithm confusion, missing expiration, or privilege claims.
             </p>
 
@@ -495,20 +506,20 @@ export function Walkthroughs() {
               rows={2}
               value={jwtInput}
               onChange={(e) => setJwtInput(e.target.value)}
-              className="mt-4 w-full rounded-xl border border-line bg-bg p-3 font-mono text-xs text-chrome focus:border-accent focus:outline-none"
+              className="mt-4 w-full rounded-[2px] border border-line bg-bg p-3 font-mono text-xs text-chrome focus:border-accent focus:outline-none"
             />
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div className="min-w-0 rounded-xl border border-line bg-bg p-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
+              <div className="min-w-0 border border-line bg-bg p-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                   Decoded Header
                 </p>
                 <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-chrome">
                   {jwtAudit.header ? JSON.stringify(jwtAudit.header, null, 2) : 'Invalid Header'}
                 </pre>
               </div>
-              <div className="min-w-0 rounded-xl border border-line bg-bg p-3">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
+              <div className="min-w-0 border border-line bg-bg p-3">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                   Decoded Claims Payload
                 </p>
                 <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-chrome">
@@ -521,7 +532,7 @@ export function Walkthroughs() {
               {jwtAudit.warnings.map((w) => (
                 <div
                   key={w}
-                  className="flex items-start gap-2 rounded-lg border border-accent/35 bg-accent/10 px-3 py-2 text-xs text-ink"
+                  className="flex items-start gap-2 border border-accent/40 bg-accent/10 px-3 py-2 text-xs text-ink"
                 >
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                   <span>{w}</span>
@@ -531,11 +542,11 @@ export function Walkthroughs() {
           </div>
 
           {/* Sandbox Tool 3: Hash Classifier & Payload Encoder */}
-          <div className="min-w-0 rounded-2xl border border-line bg-surface p-5 sm:p-7 lg:col-span-12">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+          <div className="brutal-frame min-w-0 rounded-[2px] p-5 sm:p-7 lg:col-span-12">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <Hash className="h-4 w-4 shrink-0" />
-                <span>Red Team Utility · Hash Classifier &amp; Payload Encoder</span>
+                <span>Red Team Utility // Hash Classifier &amp; Encoder</span>
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -545,8 +556,9 @@ export function Walkthroughs() {
                 ].map((p) => (
                   <button
                     key={p.label}
+                    type="button"
                     onClick={() => setPayloadInput(p.val)}
-                    className="rounded-lg border border-line bg-bg px-2.5 py-1 font-mono text-[11px] text-chrome transition hover:border-accent hover:text-ink"
+                    className="rounded-[2px] border border-line bg-bg px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-chrome transition hover:border-accent hover:text-ink"
                   >
                     {p.label}
                   </button>
@@ -556,17 +568,17 @@ export function Walkthroughs() {
 
             <div className="mt-4 grid gap-4 lg:grid-cols-3">
               <div className="min-w-0 lg:col-span-1">
-                <label className="block font-mono text-[11px] uppercase tracking-wider text-faint">
+                <label className="block font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                   Input Hash or Payload
                 </label>
                 <input
                   type="text"
                   value={payloadInput}
                   onChange={(e) => setPayloadInput(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none sm:px-4"
+                  className="mt-1.5 w-full rounded-[2px] border border-line bg-bg px-3.5 py-2.5 font-mono text-xs text-ink focus:border-accent focus:outline-none"
                 />
-                <div className="mt-3 rounded-xl border border-line bg-bg p-3.5">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                <div className="mt-3 border border-line bg-bg p-3.5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                     Detected Format
                   </p>
                   <p className="mt-1 font-display text-sm font-semibold text-ink">{hashInfo.type}</p>
@@ -583,16 +595,17 @@ export function Walkthroughs() {
                 ].map((enc) => (
                   <div
                     key={enc.label}
-                    className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-bg p-3.5"
+                    className="flex min-w-0 flex-col justify-between border border-line bg-bg p-3.5"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
                           {enc.label}
                         </span>
                         <button
+                          type="button"
                           onClick={() => copyCommand(enc.value)}
-                          className="font-mono text-[10px] text-accent hover:underline"
+                          className="font-mono text-[10px] uppercase text-accent hover:underline"
                         >
                           {copiedCmd === enc.value ? 'Copied' : 'Copy'}
                         </button>
@@ -609,15 +622,15 @@ export function Walkthroughs() {
 
       {/* MODE 3: SAMPLE PENTEST / VAPT EXECUTIVE REPORT VIEWER */}
       {activeTab === 'vapt-report' && (
-        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-7 md:p-9">
+        <div className="brutal-frame rounded-[2px] p-5 sm:p-7 md:p-9">
           {/* Report Header */}
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-accent/40 bg-accent/15 px-3 py-0.5 font-mono text-[11px] font-semibold text-accent sm:text-xs">
+                <span className="border border-accent/45 bg-accent/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                   SAMPLE RED TEAM DELIVERABLE
                 </span>
-                <span className="rounded-full border border-chrome/25 bg-bg px-3 py-0.5 font-mono text-[11px] text-chrome sm:text-xs">
+                <span className="border border-line-strong bg-bg px-2.5 py-0.5 font-mono text-[10px] text-chrome">
                   {samplePentestReport.reportId}
                 </span>
               </div>
@@ -631,8 +644,9 @@ export function Walkthroughs() {
             </div>
 
             <button
+              type="button"
               onClick={() => window.print()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-chrome/30 bg-bg px-4 py-2.5 text-xs font-semibold text-chrome transition hover:border-accent hover:text-ink sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-line-strong bg-bg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-chrome transition hover:border-accent hover:text-ink sm:w-auto"
             >
               <FileSpreadsheet className="h-3.5 w-3.5 text-accent" />
               Print / Save VAPT Report
@@ -642,22 +656,19 @@ export function Walkthroughs() {
           {/* Executive Summary + Severity Counters */}
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                01 / Executive Summary
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+                01 // Executive Summary
               </p>
               <p className="mt-2 text-xs leading-relaxed text-chrome/90 sm:text-sm">
                 {samplePentestReport.executiveSummary}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5">
+            <div className="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4 lg:col-span-5">
               {samplePentestReport.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="rounded-xl border border-line bg-bg p-3 text-center sm:p-3.5"
-                >
-                  <p className="font-display text-xl font-bold text-accent sm:text-2xl">{m.count}</p>
-                  <p className="mt-1 font-mono text-[10px] text-chrome/80">{m.label}</p>
+                <div key={m.label} className="bg-bg p-3 text-center sm:p-3.5">
+                  <p className="font-mono text-xl font-bold text-accent sm:text-2xl">{m.count}</p>
+                  <p className="mt-1 font-mono text-[10px] uppercase text-chrome/80">{m.label}</p>
                 </div>
               ))}
             </div>
@@ -665,20 +676,21 @@ export function Walkthroughs() {
 
           {/* Interactive Finding Selector + Detailed CVSS 3.1 Finding View */}
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            <div className="min-w-0 space-y-2.5 lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-widest text-faint">
-                02 / Technical Findings (Select to Inspect)
+            <div className="min-w-0 space-y-2 lg:col-span-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+                02 // Technical Findings
               </p>
               {samplePentestReport.findings.map((f) => {
                 const active = selectedFinding.id === f.id
                 return (
                   <button
                     key={f.id}
+                    type="button"
                     onClick={() => setSelectedFinding(f)}
-                    className={`w-full rounded-xl border p-3.5 text-left transition sm:p-4 ${
+                    className={`w-full rounded-[2px] border p-3.5 text-left transition sm:p-4 ${
                       active
-                        ? 'border-accent bg-bg shadow-sm shadow-accent/20'
-                        : 'border-line bg-bg/60 hover:border-chrome/40'
+                        ? 'border-accent bg-bg'
+                        : 'border-line bg-bg/60 hover:border-line-strong'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -696,7 +708,7 @@ export function Walkthroughs() {
               })}
             </div>
 
-            <div className="min-w-0 rounded-2xl border border-line bg-bg p-4 sm:p-6 lg:col-span-7">
+            <div className="min-w-0 border border-line bg-bg p-4 sm:p-6 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
                 <div className="min-w-0">
                   <span className="font-mono text-xs font-semibold text-accent">
@@ -706,14 +718,14 @@ export function Walkthroughs() {
                     {selectedFinding.title}
                   </h4>
                 </div>
-                <span className="rounded-full border border-accent bg-accent/15 px-3 py-1 font-mono text-xs font-bold text-accent">
+                <span className="border border-accent bg-accent/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-accent">
                   CVSS v3.1: {selectedFinding.cvss} ({selectedFinding.severity})
                 </span>
               </div>
 
               <div className="mt-4 space-y-4 text-xs">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                     Affected Asset &amp; CVSS Vector
                   </span>
                   <p className="mt-1 break-all font-mono text-chrome sm:break-words">
@@ -722,7 +734,7 @@ export function Walkthroughs() {
                 </div>
 
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
                     Business &amp; Technical Impact
                   </span>
                   <p className="mt-1 leading-relaxed text-chrome/90">{selectedFinding.impact}</p>
@@ -730,23 +742,24 @@ export function Walkthroughs() {
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
                       Proof of Concept (Sanitized Evidence)
                     </span>
                     <button
+                      type="button"
                       onClick={() => copyCommand(selectedFinding.poc)}
-                      className="font-mono text-[10px] text-chrome hover:text-accent"
+                      className="font-mono text-[10px] uppercase text-chrome hover:text-accent"
                     >
                       {copiedCmd === selectedFinding.poc ? '✓ Copied' : 'Copy PoC'}
                     </button>
                   </div>
-                  <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-surface p-3 font-mono text-[10px] leading-relaxed text-chrome sm:p-3.5 sm:text-[11px]">
+                  <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap break-words border border-line bg-surface p-3 font-mono text-[10px] leading-relaxed text-chrome sm:p-3.5 sm:text-[11px]">
                     <code>{selectedFinding.poc}</code>
                   </pre>
                 </div>
 
-                <div className="rounded-xl border border-accent/40 bg-accent/10 p-3.5 sm:p-4">
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+                <div className="border border-accent/45 bg-accent/10 p-3.5 sm:p-4">
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>Recommended Remediation</span>
                   </div>
@@ -764,13 +777,13 @@ export function Walkthroughs() {
           <div className="space-y-6 p-5 sm:p-7 md:p-8">
             <div className="pr-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-0.5 font-mono text-xs text-accent">
+                <span className="border border-accent/45 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] uppercase text-accent">
                   {selected.category}
                 </span>
-                <span className="rounded-full border border-chrome/30 bg-bg px-3 py-0.5 font-mono text-xs text-chrome">
+                <span className="border border-line-strong bg-bg px-2.5 py-0.5 font-mono text-[11px] uppercase text-chrome">
                   {selected.platform}
                 </span>
-                <span className="rounded-full border border-line bg-bg px-3 py-0.5 font-mono text-xs text-faint">
+                <span className="border border-line bg-bg px-2.5 py-0.5 font-mono text-[11px] text-faint">
                   {selected.difficulty} · MITRE {selected.mitre}
                 </span>
               </div>
@@ -780,18 +793,21 @@ export function Walkthroughs() {
             </div>
 
             <div className="space-y-4">
-              <h4 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent">
+              <h4 className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                 <ShieldAlert className="h-4 w-4" />
                 <span>Step-by-Step Execution Log</span>
               </h4>
 
               {selected.steps.map((step) => (
-                <div key={step.stage} className="rounded-xl border border-line bg-bg p-3.5 sm:p-4">
+                <div key={step.stage} className="border border-line bg-bg p-3.5 sm:p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-display text-sm font-semibold text-ink">{step.stage}</p>
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wide text-ink">
+                      {step.stage}
+                    </p>
                     <button
+                      type="button"
                       onClick={() => copyCommand(step.cmd)}
-                      className="inline-flex items-center gap-1 rounded border border-line bg-surface px-2 py-1 font-mono text-[10px] text-chrome transition hover:border-accent hover:text-ink"
+                      className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-surface px-2 py-1 font-mono text-[10px] uppercase text-chrome transition hover:border-accent hover:text-ink"
                     >
                       {copiedCmd === step.cmd ? (
                         <>
@@ -805,7 +821,7 @@ export function Walkthroughs() {
                     </button>
                   </div>
 
-                  <pre className="mt-2.5 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-surface p-3 font-mono text-[11px] text-chrome sm:text-xs">
+                  <pre className="mt-2.5 overflow-x-auto whitespace-pre-wrap break-words border border-line bg-surface p-3 font-mono text-[11px] text-chrome sm:text-xs">
                     <code>{step.cmd}</code>
                   </pre>
 
@@ -814,8 +830,8 @@ export function Walkthroughs() {
               ))}
             </div>
 
-            <div className="rounded-xl border border-accent/40 bg-accent/10 p-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+            <div className="border border-accent/45 bg-accent/10 p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                 <ShieldCheck className="h-4 w-4" />
                 <span>Blue Team Remediation &amp; Hardening</span>
               </div>

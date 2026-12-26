@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   Crosshair,
   GlobeLock,
@@ -12,7 +13,7 @@ import {
 import { skills, type SkillGroup } from '../data/profile'
 import { Reveal, Section } from './Section'
 
-const focusLabel = { offense: 'Red Team Offense', defense: 'Defense & Cloud', build: 'Build & AI' } as const
+const focusLabel = { offense: 'OFFENSE', defense: 'DEFENSE', build: 'BUILD // AI' } as const
 
 function GroupIcon({ icon }: { icon: string }) {
   const cls = 'h-4 w-4 text-accent'
@@ -40,60 +41,92 @@ export function Skills() {
   const [filter, setFilter] = useState<'all' | SkillGroup['focus']>('all')
   const filtered = filter === 'all' ? skills : skills.filter((s) => s.focus === filter)
 
+  const tabs = [
+    { id: 'all' as const, label: 'All Domains', count: skills.length },
+    { id: 'offense' as const, label: 'Red Team & Offense', count: skills.filter((s) => s.focus === 'offense').length },
+    { id: 'defense' as const, label: 'Defense & Cloud', count: skills.filter((s) => s.focus === 'defense').length },
+    { id: 'build' as const, label: 'Full-Stack & AI', count: skills.filter((s) => s.focus === 'build').length },
+  ]
+
   return (
-    <Section id="skills" index="02" label="Skills & Arsenal" title="The technical toolkit.">
-      <div className="mb-8 flex flex-wrap gap-2">
-        {(
-          [
-            { id: 'all', label: 'All Domains (8)' },
-            { id: 'offense', label: 'Red Team & Offense (4)' },
-            { id: 'defense', label: 'Defense & Cloud (2)' },
-            { id: 'build', label: 'Full-Stack & AI (2)' },
-          ] as const
-        ).map((tab) => {
+    <Section
+      id="skills"
+      index="02"
+      label="Skills & Arsenal"
+      title="The technical toolkit."
+      meta={`${String(skills.length).padStart(2, '0')} CAPABILITIES`}
+      surface="base"
+    >
+      <div className="mb-8 flex flex-wrap gap-1.5">
+        {tabs.map((tab) => {
           const active = filter === tab.id
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setFilter(tab.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+              className={`relative rounded-[2px] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition ${
                 active
-                  ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                  : 'border border-line bg-surface text-chrome hover:border-chrome/50 hover:text-ink'
+                  ? 'text-white'
+                  : 'border border-line bg-surface text-chrome hover:border-line-strong hover:text-ink'
               }`}
             >
-              {tab.label}
+              {active && (
+                <motion.span
+                  layoutId="skills-pill"
+                  className="absolute inset-0 rounded-[2px] bg-accent"
+                  transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
+                />
+              )}
+              <span className="relative">
+                {tab.label}{' '}
+                <span className={active ? 'text-white/75' : 'text-faint'}>[{tab.count}]</span>
+              </span>
             </button>
           )
         })}
       </div>
 
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-chrome/20 bg-line sm:grid-cols-2">
+      <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
         {filtered.map((g, i) => (
-          <Reveal key={g.title} delay={(i % 2) * 0.06} className="group min-w-0 bg-bg p-5 transition-colors hover:bg-surface sm:p-7 md:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <Reveal
+            key={g.title}
+            delay={(i % 2) * 0.05}
+            className="group relative min-w-0 bg-bg p-5 transition-colors hover:bg-surface sm:p-7"
+          >
+            {/* Hover top crimson edge */}
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-accent opacity-0 transition-opacity group-hover:opacity-100" />
+
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line/70 pb-3.5">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-chrome/25 bg-surface">
+                <span className="grid h-8 w-8 shrink-0 place-items-center border border-line-strong bg-surface">
                   <GroupIcon icon={g.icon} />
                 </span>
-                <h3 className="font-display text-base font-semibold text-ink sm:text-lg">{g.title}</h3>
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] text-faint">
+                    MOD.{String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-display text-base font-semibold text-ink sm:text-lg">
+                    {g.title}
+                  </h3>
+                </div>
               </div>
               <span
-                className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest ${
+                className={`border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${
                   g.focus === 'offense'
-                    ? 'border border-accent/40 bg-accent/10 text-accent'
-                    : 'border border-chrome/30 bg-surface text-chrome'
+                    ? 'border-accent/45 bg-accent/10 text-accent'
+                    : 'border-line-strong bg-surface text-chrome'
                 }`}
               >
                 {focusLabel[g.focus]}
               </span>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
+            <div className="mt-4 flex flex-wrap gap-1.5">
               {g.items.map((s) => (
                 <span
                   key={s}
-                  className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-chrome transition group-hover:border-chrome/40 group-hover:text-ink sm:px-3"
+                  className="rounded-[2px] border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-chrome transition group-hover:border-line-strong group-hover:text-ink"
                 >
                   {s}
                 </span>

@@ -1,291 +1,302 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Download,
-  Terminal,
-  Award,
-  ShieldAlert,
-  Briefcase,
-  Sparkles,
-  ShieldCheck,
-} from 'lucide-react'
-import { profile, resumes, stats } from '../data/profile'
+import { ArrowUpRight, Download, Terminal } from 'lucide-react'
+import { profile, projects, resumes, stats } from '../data/profile'
 import { useTyping } from '../hooks/useTyping'
 import { SocialIcon } from './BrandIcons'
 
 const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] as const },
+  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] as const },
 })
 
-const statIcons = [ShieldAlert, Terminal, Award, Briefcase]
-
-const portraitModes = [
-  {
-    id: 'noir',
-    label: 'Crimson Noir',
-    filterClass: 'contrast-105 brightness-95 saturate-[0.82]',
-  },
-  {
-    id: 'chrome',
-    label: 'Chrome Silver',
-    filterClass: 'grayscale contrast-115 brightness-100',
-  },
-  {
-    id: 'clean',
-    label: 'Dark Studio',
-    filterClass: 'contrast-105 brightness-100',
-  },
+const viewportModes = [
+  { id: 'noir', label: 'Noir', src: '/giridharan-hero-noir.jpg', meta: 'RENDER 960×1170' },
+  { id: 'chrome', label: 'Chrome', src: '/giridharan-hero-chrome.jpg', meta: 'RENDER 960×1170' },
+  { id: 'clean', label: 'Studio', src: '/giridharan-hero-clean.jpg', meta: 'RENDER 960×1170' },
+  { id: 'ascii', label: 'ASCII Core', src: null, meta: 'RENDER 46×28' },
 ] as const
+
+const ASCII_RAMP = ' .:-=+*#%@'
+
+function renderAsciiOrbit(phase: number): string {
+  const cols = 46
+  const rows = 28
+  const lines: string[] = []
+  const cx = cols / 2
+  const cy = rows / 2
+  const rx = 11.2
+  const ry = 8.4
+
+  for (let y = 0; y < rows; y++) {
+    let line = ''
+    for (let x = 0; x < cols; x++) {
+      const dx = (x - cx) / rx
+      const dy = (y - cy) / ry
+      const dist2 = dx * dx + dy * dy
+
+      // Tilted ring equation (orbital attack-surface perimeter)
+      const tiltX = dx * 0.86 + dy * 0.48
+      const tiltY = -dx * 0.48 + dy * 0.86
+      const ringDist = Math.abs(Math.hypot(tiltX * 0.62, tiltY * 2.15) - 1.0)
+      const isFrontRing = tiltY > 0
+
+      if (ringDist < 0.11 && (isFrontRing || dist2 > 1.0)) {
+        const pulse = Math.sin(x * 0.45 - phase * 2.4)
+        line += pulse > 0.35 ? '@' : pulse > -0.25 ? '#' : '='
+      } else if (dist2 <= 1.0) {
+        const z = Math.sqrt(1.0 - dist2)
+        const lx = Math.cos(phase) * 0.65
+        const ly = -0.35
+        const lz = 0.68
+        const light = Math.max(0.08, dx * lx + dy * ly + z * lz)
+        const band = Math.sin((dx * 5 + phase * 1.4)) * 0.08
+        const idx = Math.min(
+          ASCII_RAMP.length - 1,
+          Math.max(1, Math.floor((light + band) * (ASCII_RAMP.length - 1))),
+        )
+        line += ASCII_RAMP[idx]
+      } else {
+        // Sparse telemetry coordinate grid stars
+        const hash = (x * 37 + y * 91) % 73
+        line += hash === 0 ? ':' : hash === 3 ? '.' : ' '
+      }
+    }
+    lines.push(line)
+  }
+  return lines.join('\n')
+}
+
+function AsciiCoreViewport() {
+  const [phase, setPhase] = useState(0.55)
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    let frame = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      if (now - last > 85) {
+        setPhase((p) => p + 0.09)
+        last = now
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-bg p-3 select-none">
+      <pre
+        aria-label="Live ASCII Orbital Threat Surface Core"
+        className="font-mono text-[8.5px] leading-[1.12] tracking-[0.06em] text-chrome/90 sm:text-[9.5px]"
+      >
+        {renderAsciiOrbit(phase)}
+      </pre>
+      <div className="pointer-events-none absolute inset-x-4 bottom-12 flex items-center justify-between border-t border-line/70 pt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
+        <span>NODE: GK-01 // OFFENSIVE CORE</span>
+        <span className="text-accent">SCAN: ACTIVE</span>
+      </div>
+    </div>
+  )
+}
 
 export function Hero() {
   const typed = useTyping(profile.roles)
-  const [modeId, setModeId] = useState<(typeof portraitModes)[number]['id']>('noir')
-  const activePortrait = portraitModes.find((m) => m.id === modeId) ?? portraitModes[0]
+  const [modeId, setModeId] = useState<(typeof viewportModes)[number]['id']>('noir')
+  const activeMode = viewportModes.find((m) => m.id === modeId) ?? viewportModes[0]
 
   return (
-    <section id="top" className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32">
-      {/* Locked-in Crimson Laser Grid Atmosphere */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px]"
-        style={{
-          background:
-            'radial-gradient(ellipse 70% 40% at 65% 8%, rgba(212, 21, 20, 0.13), transparent 70%), radial-gradient(ellipse 50% 35% at 25% 15%, rgba(205, 203, 202, 0.08), transparent 70%)',
-        }}
-      />
-
+    <section id="top" className="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Operator Identity & Actions */}
+          {/* Left Column: Operator Identity & Single-Row Actions */}
           <div className="min-w-0 lg:col-span-7">
-            <motion.div
+            <motion.p
               {...fadeUp(0)}
-              className="chrome-bezel inline-flex max-w-full items-center gap-2 rounded-2xl border border-chrome/25 bg-surface px-3 py-1.5 text-[11px] leading-snug text-chrome sm:rounded-full sm:px-3.5 sm:text-xs"
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent sm:text-xs"
             >
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-65" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              <span className="min-w-0 break-words">
-                Open to Red Team, Penetration Testing &amp; Security Engineering roles
-              </span>
-            </motion.div>
+              // OFFENSIVE SECURITY &amp; RUST TOOLING_
+            </motion.p>
 
             <motion.h1
-              {...fadeUp(0.1)}
-              className="hero-fluid-title mt-5 font-display font-bold tracking-tight text-ink sm:mt-7"
+              {...fadeUp(0.08)}
+              className="hero-fluid-title mt-5 font-display font-bold tracking-tight text-ink sm:mt-6"
             >
-              {profile.name}
-              <span className="hero-fluid-subtitle text-metallic-chrome mt-2 block font-semibold">
-                {profile.headline}.
+              <span className="whitespace-nowrap">{profile.name}</span>
+              <span className="hero-fluid-subtitle text-metallic-chrome mt-2.5 block font-semibold">
+                {profile.headline}
+                <span
+                  aria-hidden="true"
+                  className="caret ml-1.5 inline-block h-[0.14em] w-[0.55em] bg-accent align-baseline"
+                />
               </span>
             </motion.h1>
 
             <motion.p
-              {...fadeUp(0.2)}
-              className="mt-6 flex min-h-7 items-center gap-2 font-mono text-sm text-ink sm:mt-7 sm:h-8 sm:text-lg md:text-xl"
+              {...fadeUp(0.16)}
+              className="mt-5 flex min-h-7 items-center gap-2 font-mono text-xs text-ink sm:mt-6 sm:text-base"
             >
-              <Terminal className="h-4 w-4 shrink-0 text-accent sm:h-5 sm:w-5" />
+              <Terminal className="h-4 w-4 shrink-0 text-accent" />
               <span className="truncate text-chrome">{typed}</span>
-              <span className="caret inline-block h-4 w-[2px] shrink-0 bg-accent sm:h-5" />
+              <span className="caret inline-block h-4 w-[2px] shrink-0 bg-accent" />
             </motion.p>
 
             <motion.p
-              {...fadeUp(0.3)}
-              className="mt-4 max-w-2xl text-sm leading-relaxed text-chrome/85 sm:mt-5 sm:text-base md:text-lg"
+              {...fadeUp(0.24)}
+              className="mt-4 max-w-xl text-sm leading-relaxed text-chrome/85 sm:text-base"
             >
               {profile.intro}
             </motion.p>
 
-            <motion.div {...fadeUp(0.4)} className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <motion.a
-                whileHover={{ y: -2, scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+            {/* Balanced Single-Row Action Bar on Desktop */}
+            <motion.div
+              {...fadeUp(0.32)}
+              className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
+            >
+              <a
                 href="#projects"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/90 sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-accent px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-accent-soft sm:w-auto"
               >
-                Explore Security Tools
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </motion.a>
+                Explore Arsenal [{String(projects.length).padStart(2, '0')}]
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
               {resumes.map((r) => (
-                <motion.a
+                <a
                   key={r.id}
-                  whileHover={{ y: -2, scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
                   href={r.file}
                   download={r.downloadName}
                   title={r.subtitle}
-                  className="chrome-bezel inline-flex w-full items-center justify-center gap-2 rounded-full border border-chrome/35 bg-surface px-5 py-3 text-sm font-medium text-chrome transition hover:border-chrome hover:text-ink sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-line-strong bg-surface px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.1em] text-chrome transition hover:border-accent hover:text-ink sm:w-auto"
                 >
-                  <Download className="h-4 w-4 text-accent" />
-                  {r.label}
-                </motion.a>
+                  <Download className="h-3.5 w-3.5 text-accent" />
+                  {r.shortLabel} CV
+                </a>
               ))}
             </motion.div>
 
-            {/* Social Pills with Smooth Spring Hover */}
-            <motion.div {...fadeUp(0.48)} className="mt-7 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-2.5">
+            {/* Social Telemetry Links */}
+            <motion.div
+              {...fadeUp(0.4)}
+              className="mt-7 flex flex-wrap items-center gap-2 border-t border-line pt-5"
+            >
               {profile.socials.map((s) => (
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
+                <a
                   key={s.label}
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-chrome transition hover:border-chrome/60 hover:text-ink sm:gap-2 sm:px-3.5"
+                  className="group inline-flex items-center gap-1.5 rounded-[2px] border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-chrome transition hover:border-accent/70 hover:text-ink"
                 >
                   <SocialIcon
                     label={s.label}
                     className="h-3.5 w-3.5 shrink-0 text-chrome transition group-hover:text-accent"
                   />
                   <span className="font-medium text-ink">{s.label}</span>
-                  <span className="hidden font-mono text-[11px] text-faint min-[380px]:inline">/{s.handle}</span>
-                </motion.a>
+                  <span className="hidden text-[10px] text-faint sm:inline">/{s.handle}</span>
+                </a>
               ))}
             </motion.div>
           </div>
 
-          {/* Right Column: Aesthetic Psychological-Color Portrait Frame */}
+          {/* Right Column: Dual-Mode Operator Telemetry Viewport ([ FIG.01 — GK-01 ]) */}
           <motion.div
-            {...fadeUp(0.22)}
-            className="relative mx-auto w-full max-w-xs min-w-0 sm:max-w-sm lg:col-span-5 lg:max-w-none"
+            {...fadeUp(0.18)}
+            className="relative mx-auto w-full max-w-sm min-w-0 lg:col-span-5 lg:max-w-none"
           >
-            {/* Tight Precision Chrome + Crimson Specular Rim */}
-            <div
-              className="pointer-events-none absolute -inset-px -z-10 rounded-3xl opacity-80"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(205, 203, 202, 0.35) 0%, rgba(34, 33, 33, 0.2) 50%, rgba(212, 21, 20, 0.45) 100%)',
-              }}
-            />
+            <div className="brutal-frame chrome-bezel relative rounded-[2px] p-2.5">
+              {/* Top Specular Crimson Line */}
+              <div className="laser-top-line pointer-events-none absolute inset-x-0 top-0 h-[1px]" />
 
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-              className="chrome-bezel group relative overflow-hidden rounded-3xl border border-chrome/25 bg-surface p-2 sm:p-2.5"
-            >
-              {/* Top Specular Laser Line on Portrait Card */}
-              <div className="laser-top-line pointer-events-none absolute inset-x-6 top-0 z-20 h-[1.5px]" />
-
-              {/* Corner Tactical Reticle Accents */}
-              <span className="pointer-events-none absolute left-4 top-4 z-20 h-4 w-4 border-l-2 border-t-2 border-accent" />
-              <span className="pointer-events-none absolute right-4 top-4 z-20 h-4 w-4 border-r-2 border-t-2 border-chrome/60" />
-              <span className="pointer-events-none absolute bottom-16 left-4 z-20 h-4 w-4 border-b-2 border-l-2 border-chrome/60" />
-              <span className="pointer-events-none absolute bottom-16 right-4 z-20 h-4 w-4 border-b-2 border-r-2 border-accent" />
-
-              {/* Top Operator Status Pill */}
-              <div className="absolute left-5 top-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-chrome/25 bg-bg/85 px-2.5 py-1 font-mono text-[10px] tracking-widest text-chrome backdrop-blur-md sm:left-6 sm:top-6 sm:px-3">
-                <ShieldCheck className="h-3 w-3 text-accent" />
-                <span>OPERATOR // GK-01</span>
+              {/* Viewport Metadata Header */}
+              <div className="mb-2 flex items-center justify-between gap-2 px-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-faint sm:text-[10px] sm:tracking-[0.16em]">
+                <span className="whitespace-nowrap">[ FIG.01 // GK-01 ]</span>
+                <span className="whitespace-nowrap text-chrome/75">{activeMode.meta}</span>
               </div>
 
-              {/* Portrait Image with Obsidian Vignette & Crimson/Chrome Duotone Grade */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-bg">
-                <motion.div
-                  key={activePortrait.id}
-                  initial={{ opacity: 0.4, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className={`relative h-full w-full transition duration-700 group-hover:scale-[1.03] ${activePortrait.filterClass}`}
-                >
-                  <img
-                    src="/giridharan-hero-top.svg"
-                    alt={`${profile.name} — Red Team & Offensive Security Specialist`}
-                    className="block h-[34%] w-full object-cover"
-                  />
-                  <img
-                    src="/giridharan-hero-bot.svg"
-                    alt=""
-                    aria-hidden="true"
-                    className="-mt-px block h-[66.2%] w-full object-cover"
-                  />
-                  {activePortrait.id === 'noir' && (
-                    <div
-                      className="pointer-events-none absolute inset-0 mix-blend-color"
-                      style={{
-                        background:
-                          'radial-gradient(circle at 50% 42%, transparent 35%, rgba(212, 21, 20, 0.22) 100%)',
-                      }}
-                    />
-                  )}
-                </motion.div>
+              {/* Viewport Stage */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-bg">
+                {/* Corner Reticle Ticks */}
+                <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3 w-3 border-l-2 border-t-2 border-accent" />
+                <span className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3 w-3 border-r-2 border-t-2 border-chrome/50" />
+                <span className="pointer-events-none absolute bottom-10 left-2.5 z-20 h-3 w-3 border-b-2 border-l-2 border-chrome/50" />
+                <span className="pointer-events-none absolute bottom-10 right-2.5 z-20 h-3 w-3 border-b-2 border-r-2 border-accent" />
 
-                {/* Subtle Psychological Color Overlay (Obsidian bottom gradient + Chrome inner ring) */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-90" />
-                <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-chrome/15" />
+                {activeMode.src ? (
+                  <motion.img
+                    key={activeMode.id}
+                    src={activeMode.src}
+                    alt={`${profile.name} — Red Team & Offensive Security Specialist (${activeMode.label})`}
+                    initial={{ opacity: 0.35, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <AsciiCoreViewport />
+                )}
 
-                {/* Bottom Caption Inside Portrait */}
-                <div className="absolute inset-x-3.5 bottom-3.5 z-20 flex items-end justify-between gap-2 sm:inset-x-4 sm:bottom-4">
-                  <div className="min-w-0">
-                    <p className="truncate font-mono text-[10px] uppercase tracking-widest text-accent">
-                      Red Team &amp; Offensive Security
-                    </p>
-                    <p className="font-display text-base font-bold text-ink sm:text-lg">{profile.name}</p>
-                  </div>
-                  <span className="shrink-0 rounded-lg border border-chrome/25 bg-bg/85 px-2 py-1 font-mono text-[10px] text-chrome backdrop-blur-md sm:px-2.5">
-                    Erode · TN
+                {/* Bottom Gradient + Telemetry Footer */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-bg via-bg/75 to-transparent" />
+                <div className="absolute inset-x-3 bottom-2.5 z-20 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+                  <span className="text-chrome/85">LAT 11°20&apos;N · LON 77°43&apos;E</span>
+                  <span className="inline-flex items-center gap-1.5 text-accent">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    LIVE
                   </span>
                 </div>
               </div>
 
-              {/* Psychological Color Grade Switcher Bar */}
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-line bg-bg px-2.5 py-2 sm:px-3">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-faint">
-                  <Sparkles className="h-3 w-3 text-accent" />
-                  <span className="hidden min-[380px]:inline">Grade</span>
-                </span>
-                <div className="flex flex-1 flex-wrap items-center justify-end gap-1">
-                  {portraitModes.map((m) => {
-                    const active = m.id === modeId
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => setModeId(m.id)}
-                        className={`rounded-lg px-2 py-1 font-mono text-[10px] font-medium transition sm:px-2.5 ${
-                          active
-                            ? 'bg-accent text-white shadow-sm shadow-accent/30'
-                            : 'text-chrome hover:bg-surface hover:text-ink'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    )
-                  })}
-                </div>
+              {/* Viewport Mode Switcher (3 Real Grades + ASCII Core) */}
+              <div className="mt-2 grid grid-cols-4 gap-1 border-t border-line pt-2">
+                {viewportModes.map((m) => {
+                  const isActive = m.id === modeId
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setModeId(m.id)}
+                      className={`rounded-[2px] px-1.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider transition ${
+                        isActive
+                          ? 'bg-accent text-white'
+                          : 'border border-line bg-bg text-chrome hover:border-line-strong hover:text-ink'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  )
+                })}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
 
-        {/* 4-Column Stat Strip with Smooth Stagger & Specular Bezel */}
+        {/* 4-Column Open Hairline Stat Strip (Haruki-Inspired Vertical Dividers) */}
         <motion.dl
-          {...fadeUp(0.55)}
-          className="chrome-bezel mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-chrome/25 bg-line sm:mt-16 md:grid-cols-4"
+          {...fadeUp(0.45)}
+          className="mt-12 grid grid-cols-2 border-y border-line sm:mt-16 md:grid-cols-4"
         >
-          {stats.map((s, idx) => {
-            const Icon = statIcons[idx % statIcons.length]
-            return (
-              <div
-                key={s.label}
-                className="group min-w-0 bg-surface p-4 transition duration-300 hover:bg-elevated sm:p-6"
-              >
-                <div className="flex items-start justify-between gap-1.5">
-                  <dt className="text-[10px] font-medium uppercase leading-snug tracking-wider text-faint sm:text-xs">
-                    {s.label}
-                  </dt>
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-accent transition-transform duration-300 group-hover:scale-110 sm:h-4 sm:w-4" />
-                </div>
-                <dd className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:mt-3 sm:text-3xl md:text-4xl">
-                  {s.value}
-                </dd>
-                <p className="mt-1 font-mono text-[10px] leading-snug text-chrome sm:text-[11px]">{s.sub}</p>
-              </div>
-            )
-          })}
+          {stats.map((s, idx) => (
+            <div
+              key={s.label}
+              className={`min-w-0 px-4 py-5 transition-colors hover:bg-surface/60 sm:px-6 sm:py-6 ${
+                idx % 2 === 1 ? 'border-l border-line' : ''
+              } ${idx >= 2 ? 'border-t border-line md:border-t-0 md:border-l' : ''}`}
+            >
+              <dd className="font-mono text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                {s.value}
+              </dd>
+              <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-chrome/80 sm:text-[11px]">
+                {s.label}
+              </dt>
+              <p className="mt-1 font-mono text-[10px] text-faint">{s.sub}</p>
+            </div>
+          ))}
         </motion.dl>
       </div>
     </section>

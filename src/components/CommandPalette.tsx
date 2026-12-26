@@ -27,9 +27,11 @@ type CommandItem = {
 export function CommandPalette({
   open,
   onClose,
+  onNotify,
 }: {
   open: boolean
   onClose: () => void
+  onNotify?: (message: string) => void
 }) {
   const [query, setQuery] = useState('')
 
@@ -54,8 +56,8 @@ export function CommandPalette({
     const navItems: CommandItem[] = [
       { id: 'nav-about', group: 'Navigation', title: 'Go to About & Live Telemetry', subtitle: '01 / Story, GitHub API & TryHackMe', icon: 'nav', action: () => { location.hash = '#about'; onClose() } },
       { id: 'nav-skills', group: 'Navigation', title: 'Go to Technical Toolkit', subtitle: '02 / 8 Offense, Defense & Build groups', icon: 'nav', action: () => { location.hash = '#skills'; onClose() } },
-      { id: 'nav-projects', group: 'Navigation', title: 'Go to Security & AI Projects', subtitle: '03 / 7 Flagship tools & case studies', icon: 'nav', action: () => { location.hash = '#projects'; onClose() } },
-      { id: 'nav-walkthroughs', group: 'Navigation', title: 'Go to CTF & Lab Walkthroughs', subtitle: '04 / Step-by-step exploit chains & fixes', icon: 'nav', action: () => { location.hash = '#walkthroughs'; onClose() } },
+      { id: 'nav-projects', group: 'Navigation', title: 'Go to Selected Arsenal', subtitle: `03 / ${projects.length} Flagship tools & case studies`, icon: 'nav', action: () => { location.hash = '#projects'; onClose() } },
+      { id: 'nav-walkthroughs', group: 'Navigation', title: 'Go to CTF & Lab Walkthroughs', subtitle: '04 / Step-by-step exploit chains & live sandbox', icon: 'nav', action: () => { location.hash = '#walkthroughs'; onClose() } },
       { id: 'nav-exp', group: 'Navigation', title: 'Go to Experience', subtitle: '05 / Internship & 5 Simulations', icon: 'nav', action: () => { location.hash = '#experience'; onClose() } },
       { id: 'nav-certs', group: 'Navigation', title: 'Go to Certifications Vault', subtitle: `06 / ${certs.length} Verified PDFs & Images`, icon: 'nav', action: () => { location.hash = '#certifications'; onClose() } },
       { id: 'nav-blog', group: 'Navigation', title: 'Go to Medium Security Blog', subtitle: '07 / Technical writeups & articles', icon: 'nav', action: () => { location.hash = '#blog'; onClose() } },
@@ -82,6 +84,7 @@ export function CommandPalette({
         icon: 'mail',
         action: () => {
           navigator.clipboard?.writeText(profile.email)
+          onNotify?.(`Copied ${profile.email}`)
           onClose()
         },
       },
@@ -148,7 +151,7 @@ export function CommandPalette({
     }))
 
     return [...actionItems, ...walkthroughItems, ...blogItems, ...navItems, ...projItems, ...certItems]
-  }, [onClose])
+  }, [onClose, onNotify])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -167,7 +170,7 @@ export function CommandPalette({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 p-3 pt-14 backdrop-blur-sm sm:p-4 sm:pt-20"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-3 pt-14 backdrop-blur-sm sm:p-4 sm:pt-20"
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.99 }}
           exit={{ opacity: 0 }}
@@ -177,13 +180,15 @@ export function CommandPalette({
             role="dialog"
             aria-modal="true"
             aria-label="Command Palette"
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
+            className="relative w-full max-w-xl overflow-hidden rounded-[2px] border border-line-strong bg-surface shadow-2xl"
+            initial={{ opacity: 0, y: -12, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, y: -8, scale: 0.99 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="laser-top-line pointer-events-none absolute inset-x-0 top-0 h-[1px]" />
+
             <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
               <Search className="h-4 w-4 text-accent" />
               <input
@@ -191,12 +196,13 @@ export function CommandPalette({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, Medium articles, certificates, or actions..."
-                className="w-full bg-transparent text-sm text-ink placeholder:text-faint focus:outline-none"
+                placeholder="Search arsenal, writeups, certificates, or actions..."
+                className="w-full bg-transparent font-mono text-xs text-ink placeholder:text-faint focus:outline-none sm:text-sm"
               />
               <button
+                type="button"
                 onClick={onClose}
-                className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-faint hover:text-ink"
+                className="rounded-[2px] border border-line-strong px-2 py-0.5 font-mono text-[10px] text-faint hover:text-ink"
               >
                 ESC
               </button>
@@ -204,38 +210,41 @@ export function CommandPalette({
 
             <div className="max-h-[60vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="py-10 text-center text-sm text-faint">No matching commands found.</p>
+                <p className="py-10 text-center font-mono text-xs uppercase tracking-wider text-faint">
+                  No matching commands found.
+                </p>
               ) : (
                 groups.map((grp) => {
                   const groupItems = filtered.filter((i) => i.group === grp)
                   if (groupItems.length === 0) return null
                   return (
                     <div key={grp} className="mb-3 last:mb-0">
-                      <p className="px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-faint">
-                        {grp}
+                      <p className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
+                        // {grp}
                       </p>
                       <div className="space-y-0.5">
                         {groupItems.map((item) => (
                           <button
                             key={item.id}
+                            type="button"
                             onClick={item.action}
-                            className="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition hover:bg-elevated"
+                            className="group flex w-full items-center justify-between rounded-[2px] px-3 py-2 text-left transition hover:bg-elevated"
                           >
-                            <div className="flex items-center gap-3 min-w-0">
-                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-bg text-muted group-hover:border-accent/40 group-hover:text-accent">
-                                {item.icon === 'nav' && <Compass className="h-4 w-4" />}
-                                {item.icon === 'project' && <Terminal className="h-4 w-4" />}
-                                {item.icon === 'blog' && <BookOpen className="h-4 w-4" />}
-                                {item.icon === 'cert' && <Award className="h-4 w-4" />}
-                                {item.icon === 'resume' && <FileDown className="h-4 w-4" />}
-                                {item.icon === 'mail' && <Mail className="h-4 w-4" />}
+                            <div className="flex min-w-0 items-center gap-3">
+                              <span className="grid h-8 w-8 shrink-0 place-items-center border border-line bg-bg text-muted group-hover:border-accent/50 group-hover:text-accent">
+                                {item.icon === 'nav' && <Compass className="h-3.5 w-3.5" />}
+                                {item.icon === 'project' && <Terminal className="h-3.5 w-3.5" />}
+                                {item.icon === 'blog' && <BookOpen className="h-3.5 w-3.5" />}
+                                {item.icon === 'cert' && <Award className="h-3.5 w-3.5" />}
+                                {item.icon === 'resume' && <FileDown className="h-3.5 w-3.5" />}
+                                {item.icon === 'mail' && <Mail className="h-3.5 w-3.5" />}
                                 {item.icon === 'social' && (
-                                  <SocialIcon label={item.socialLabel || ''} className="h-4 w-4" />
+                                  <SocialIcon label={item.socialLabel || ''} className="h-3.5 w-3.5" />
                                 )}
                               </span>
                               <div className="truncate">
                                 <p className="truncate text-sm font-medium text-ink">{item.title}</p>
-                                <p className="truncate text-xs text-faint">{item.subtitle}</p>
+                                <p className="truncate font-mono text-[11px] text-faint">{item.subtitle}</p>
                               </div>
                             </div>
                             <ArrowUpRight className="h-4 w-4 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
@@ -248,9 +257,9 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-line bg-bg/60 px-4 py-2.5 font-mono text-[11px] text-faint">
+            <div className="flex items-center justify-between border-t border-line bg-bg px-4 py-2.5 font-mono text-[10px] uppercase tracking-wider text-faint">
               <span>Press Ctrl+K / ⌘K anytime</span>
-              <button onClick={onClose} className="inline-flex items-center gap-1 hover:text-ink">
+              <button type="button" onClick={onClose} className="inline-flex items-center gap-1 hover:text-ink">
                 <X className="h-3 w-3" /> Close
               </button>
             </div>
